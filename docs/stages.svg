@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1288" height="240" viewBox="0 0 1288 240" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="28" font-size="15" font-weight="600" fill="#1f2328">GateKit stages: one question each, a gate only the owner closes by playing</text>
+<rect x="20" y="48" width="188" height="150" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="32" y="74" font-size="13" fill="#57606a">Stage 0</text>
+<text x="32" y="98" font-size="18" font-weight="700" fill="#1f2328">Seed</text>
+<text x="32" y="124" font-size="12.5" fill="#1f2328">What does it promise?</text>
+<line x1="32" y1="144" x2="196" y2="144" stroke="#d0d7de"/>
+<text x="32" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="32" y="182" font-size="11.5" fill="#1f2328">Owner: &quot;yes, we want this&quot;</text>
+<path d="M211 123.0 L227 123.0" stroke="#57606a" stroke-width="1.5"/><path d="M227 118.0 L233 123.0 L227 128.0 Z" fill="#57606a"/>
+<rect x="232" y="48" width="188" height="150" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="244" y="74" font-size="13" fill="#57606a">Stage 1</text>
+<text x="244" y="98" font-size="18" font-weight="700" fill="#1f2328">Rules</text>
+<text x="244" y="124" font-size="12.5" fill="#1f2328">Do the rules work?</text>
+<line x1="244" y1="144" x2="408" y2="144" stroke="#d0d7de"/>
+<text x="244" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="244" y="182" font-size="11.5" fill="#1f2328">Owner plays prototype.html</text>
+<path d="M423 123.0 L439 123.0" stroke="#57606a" stroke-width="1.5"/><path d="M439 118.0 L445 123.0 L439 128.0 Z" fill="#57606a"/>
+<rect x="444" y="48" width="188" height="150" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="456" y="74" font-size="13" fill="#57606a">Stage 2</text>
+<text x="456" y="98" font-size="18" font-weight="700" fill="#1f2328">Greybox</text>
+<text x="456" y="124" font-size="12.5" fill="#1f2328">Does the core feel good?</text>
+<line x1="456" y1="144" x2="620" y2="144" stroke="#d0d7de"/>
+<text x="456" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="456" y="182" font-size="11.5" fill="#1f2328">Owner plays 5-10 min</text>
+<path d="M635 123.0 L651 123.0" stroke="#57606a" stroke-width="1.5"/><path d="M651 118.0 L657 123.0 L651 128.0 Z" fill="#57606a"/>
+<rect x="656" y="48" width="188" height="150" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="668" y="74" font-size="13" fill="#57606a">Stage 3</text>
+<text x="668" y="98" font-size="18" font-weight="700" fill="#1f2328">Slice</text>
+<text x="668" y="124" font-size="12.5" fill="#1f2328">Do other mechanics help?</text>
+<line x1="668" y1="144" x2="832" y2="144" stroke="#d0d7de"/>
+<text x="668" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="668" y="182" font-size="11.5" fill="#1f2328">Keep / drop each one</text>
+<path d="M847 123.0 L863 123.0" stroke="#57606a" stroke-width="1.5"/><path d="M863 118.0 L869 123.0 L863 128.0 Z" fill="#57606a"/>
+<rect x="868" y="48" width="188" height="150" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="880" y="74" font-size="13" fill="#57606a">Stage 4</text>
+<text x="880" y="98" font-size="18" font-weight="700" fill="#1f2328">Dressing</text>
+<text x="880" y="124" font-size="12.5" fill="#1f2328">Do looks and sound fit?</text>
+<line x1="880" y1="144" x2="1044" y2="144" stroke="#d0d7de"/>
+<text x="880" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="880" y="182" font-size="11.5" fill="#1f2328">Owner likes the look</text>
+<path d="M1059 123.0 L1075 123.0" stroke="#57606a" stroke-width="1.5"/><path d="M1075 118.0 L1081 123.0 L1075 128.0 Z" fill="#57606a"/>
+<rect x="1080" y="48" width="188" height="150" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1092" y="74" font-size="13" fill="#57606a">Stage 5</text>
+<text x="1092" y="98" font-size="18" font-weight="700" fill="#1f2328">Delivery</text>
+<text x="1092" y="124" font-size="12.5" fill="#1f2328">Can others play it?</text>
+<line x1="1092" y1="144" x2="1256" y2="144" stroke="#d0d7de"/>
+<text x="1092" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
+<text x="1092" y="182" font-size="11.5" fill="#1f2328">Owner publishes (optional)</text>
+<text x="20" y="224" font-size="12.5" fill="#57606a">Stage lock (Claude Code hook): no code before stage 2 except prototype.html at stage 1; from stage 2, code only after an Approved: line; no 3D models before stage 4.</text>
+</svg>
