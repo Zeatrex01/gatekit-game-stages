@@ -7,6 +7,10 @@ Read this file at the start of every session. It is short on purpose: each line 
 
 Something playable the owner can open, test and judge, whose look and feel they like, reached by the best decision
 available. Fewer bugs and web best practice are not the goal; a rule that stops serving this goal is dropped.
+- **Success test:** the owner loses track of time while playing. Ask about that, not about "fun" in general.
+- **No habit hooks:** no daily rewards, streaks, timers or other designs that pull the player back without the
+  play itself being good.
+
 Talk to the owner in their language, short and plain; files the AI reads stay in English.
 
 ## Start of a session
