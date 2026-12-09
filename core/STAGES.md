@@ -75,6 +75,13 @@ From stage 2 on, before the owner plays, the AI reports each as passed / failed 
 
 The checks do not close a gate.
 
+## Playtest notes (optional)
+
+For a web build, the owner can keep notes per build on one page: copy GateKit's `extras/playtest.html` into the
+game folder and open it in a browser. Each build gets a score and a reason for first impression, promise, feel,
+look, sound, difficulty and clarity, plus "did time fly?", and annoyed / keep / cut; builds sit side by side.
+Saved in the browser and as `playtest.json`. It is evidence only: the gate still closes on the owner's words.
+
 ## Going back
 
 When a gate cannot be passed, going back to the previous stage is not failure but part of the path. A core that

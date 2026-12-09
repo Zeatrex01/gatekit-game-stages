@@ -159,6 +159,7 @@ Optional slots for outside tools (art, animation, asset tracking, multi-agent me
 | `core/STAGES.md` | the AI, on demand | The STAGE line, the stage table, the lock and the gate routine |
 | `core/stages/<n>-<name>.md` | the AI, the current stage only | One stage: question, output, gate, what is forbidden, its traps |
 | `docs/METHOD.md` | people | Why the stages look like this, trimming, sources (not installed) |
+| `extras/playtest.html` | the owner | Optional one-page playtest notes per build, side by side (copy it into a web game) |
 | `core/GDD.md` | owner and AI | One-page GDD template with the `STAGE:` line on top |
 | `core/stage-lock.mjs` | Claude Code hook | Refuses code, scene and model writes the current stage does not allow |
 | `core/install.mjs` | you, once | Puts all of the above into a game folder |

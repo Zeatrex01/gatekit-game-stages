@@ -4,6 +4,9 @@ GateKit closes a gate with the owner's one-sentence decision (rule 11). A scorec
 optional record, kept next to the GDD as `SCORECARDS.md`, that helps the AI learn the owner's taste and makes the
 lowest areas the targets of the next stage. It is evidence, never a gate.
 
+For web builds, `extras/playtest.html` keeps the same idea as one page per game: rows, the AI's guess, the owner's
+score and reason, build by build.
+
 # How a scorecard is used
 
 ## The prediction column
