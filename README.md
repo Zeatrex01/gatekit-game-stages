@@ -30,6 +30,9 @@ Then, in your game's folder: "install GateKit".
 Either way, the agent adds the rules, a one-page `GDD.md` and the stage lock, then works from the `STAGE:` line. A
 game already under way is fine: it records what exists and starts at the earliest stage you have not approved.
 
+Lost track of your games? Ask "list my GateKit games": every install is remembered on your machine
+(`~/.gatekit/`), with each game's stage and a page that links to every game folder.
+
 Prefer to do it by hand? With Node.js 20+: `node core/install.mjs <your game folder>`.
 
 ## The stages

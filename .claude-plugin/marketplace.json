@@ -1,13 +1,13 @@
 {
   "name": "gatekit",
   "owner": { "name": "Zeatrex01" },
-  "metadata": { "description": "GateKit: stage gates for building games with AI agents.", "version": "0.2.0" },
+  "metadata": { "description": "GateKit: stage gates for building games with AI agents.", "version": "0.3.0" },
   "plugins": [
     {
       "name": "gatekit",
       "source": "./",
       "description": "Installs GateKit into a game: the AI works one stage at a time and only the owner opens the next stage, by playing.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "workflow",
       "keywords": ["gamedev", "game-design", "stage-gates", "scope"]
     }

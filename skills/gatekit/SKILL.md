@@ -1,7 +1,16 @@
 ---
 name: gatekit
-description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by playing. Use when the user asks to install, set up or update GateKit, or to add stage gates to a game.
+description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by playing. Use when the user asks to install, set up or update GateKit, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
 ---
+
+# List the owner's games
+
+When the user asks for their GateKit games, run `node "<plugin root>/core/registry.mjs" list`. Show the result as a
+short table (game, stage, last change) and give the path of the page it wrote (`~/.gatekit/games.html`): opening it
+lists every game with a link to its folder. Every install adds its game to this list; a game installed before the
+list existed is added with `node "<plugin root>/core/registry.mjs" add "<game folder>"`. The list lives only on this
+machine.
+
 
 # Install GateKit into a game
 

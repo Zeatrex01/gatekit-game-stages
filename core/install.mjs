@@ -6,10 +6,12 @@
 // if missing), and a line in AGENTS.md when that file exists.
 // GDD.md is the one home of the goal and the next step: the game's old planning files (BOARD.md, README.md,
 // NOW.md, STATUS.md, TODO.md) get one line under their title that points to it, so nothing is kept twice.
-// Running it again is safe: it only reports what it changed.
+// Running it again is safe: it only reports what it changed. A real run also adds the game to the owner's local
+// list of GateKit games (core/registry.mjs, ~/.gatekit/games.json; never inside the game or this repo).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { register } from './registry.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -139,3 +141,4 @@ else {
     for (const change of changes) console.log(`  ${change}`);
 }
 for (const note of notes) console.log(`Note: ${note}`);
+if (!dryRun) register(game);

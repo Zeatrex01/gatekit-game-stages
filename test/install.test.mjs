@@ -10,8 +10,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const installer = path.join(root, 'core', 'install.mjs');
 const core = fs.readFileSync(path.join(root, 'core', 'CORE.md'), 'utf8');
-const run = (...args) => spawnSync(process.execPath, [installer, ...args], { encoding: 'utf8' });
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gatekit-'));
+const gkHome = tmp(); // keeps test games out of the real ~/.gatekit list
+const env = { ...process.env, GATEKIT_HOME: gkHome };
+const run = (...args) => spawnSync(process.execPath, [installer, ...args], { encoding: 'utf8', env });
 
 test('a fresh game gets the core, its two files and a CLAUDE.md that imports the core', () => {
     const game = tmp();

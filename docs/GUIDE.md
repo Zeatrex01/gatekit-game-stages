@@ -131,6 +131,7 @@ Needs Node.js 20 or newer.
 ```
 node core/install.mjs <game folder>            # install or update
 node core/install.mjs <game folder> --dry-run  # show what would change
+node core/registry.mjs list                    # your GateKit games on this machine, and ~/.gatekit/games.html
 ```
 
 The installer writes `.gatekit/CORE.md`, `RULES.md`, `STAGES.md`, `stages/` and `stage-lock.mjs` (replaced when GateKit
@@ -156,6 +157,7 @@ Optional slots for outside tools (art, animation, asset tracking, multi-agent me
 | `core/GDD.md` | owner and AI | One-page GDD template with the `STAGE:` line on top |
 | `core/stage-lock.mjs` | Claude Code hook | Refuses code, scene and model writes the current stage does not allow |
 | `core/install.mjs` | you, once | Puts all of the above into a game folder |
+| `core/registry.mjs` | you, any time | Lists the games installed on this machine (`~/.gatekit/games.json`, never in a repo) |
 | `core/harvest.mjs` | you, now and then | Copies new lessons from games' `.gatekit/NOTES.md` into `private/LESSONS.md` |
 
 ## The five rules

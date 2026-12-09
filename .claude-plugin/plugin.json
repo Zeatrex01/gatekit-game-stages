@@ -1,6 +1,6 @@
 {
   "name": "gatekit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Stage gates for building games with AI agents: the owner approves each step. Installs GateKit into a game.",
   "author": { "name": "Zeatrex01" },
   "license": "MIT",
