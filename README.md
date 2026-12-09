@@ -56,6 +56,7 @@ Install:
 $ node core/install.mjs my-game
 GateKit: my-game
   added: .gatekit/CORE.md
+  added: .gatekit/RULES.md
   added: .gatekit/STAGES.md
   added: .gatekit/stage-lock.mjs
   added: .gatekit/DECISIONS.md
@@ -70,7 +71,7 @@ The game is at stage 0 (Seed). The AI tries to start coding:
 ```text
 $ node .gatekit/stage-lock.mjs check src/main.js
 Stage lock: my-game is at stage 0. Code, scenes and models wait for stage 2 (greybox). Make this stage's output or
-ask the owner to pass the gate (.gatekit/STAGES.md).
+ask the owner to pass the gate (.gatekit/stages/).
 ```
 
 The owner approved the seed; at stage 1 the one playable rules file is allowed, nothing else:
@@ -139,7 +140,7 @@ node core/install.mjs <game folder>            # install or update
 node core/install.mjs <game folder> --dry-run  # show what would change
 ```
 
-The installer writes `.gatekit/CORE.md`, `.gatekit/STAGES.md` and `.gatekit/stage-lock.mjs` (replaced when GateKit
+The installer writes `.gatekit/CORE.md`, `RULES.md`, `STAGES.md`, `stages/` and `stage-lock.mjs` (replaced when GateKit
 changes), creates `.gatekit/DECISIONS.md`, `.gatekit/LATER.md`, `.gatekit/NOTES.md` and `GDD.md` only when missing (the game owns them),
 adds an `@.gatekit/CORE.md` line to `CLAUDE.md` and a line to `AGENTS.md` if it exists, and merges the stage lock
 into `.claude/settings.json`. Running it again is safe.
@@ -153,8 +154,11 @@ Optional slots for outside tools (art, animation, asset tracking, multi-agent me
 
 | File | Read by | Purpose |
 |---|---|---|
-| `core/CORE.md` | the AI, every session | The five rules, stage rules, push-back and how a disagreement ends |
-| `core/STAGES.md` | the AI, on demand | The six stages, their gates and trimming rules |
+| `core/CORE.md` | the AI, every session | Short: each rule in one line, and where its full text is |
+| `core/RULES.md` | the AI, on demand | Full text of every rule, push-back and how a disagreement ends, one section each |
+| `core/STAGES.md` | the AI, on demand | The STAGE line, the stage table, the lock and the gate routine |
+| `core/stages/<n>-<name>.md` | the AI, the current stage only | One stage: question, output, gate, what is forbidden, its traps |
+| `docs/METHOD.md` | people | Why the stages look like this, trimming, sources (not installed) |
 | `core/GDD.md` | owner and AI | One-page GDD template with the `STAGE:` line on top |
 | `core/stage-lock.mjs` | Claude Code hook | Refuses code, scene and model writes the current stage does not allow |
 | `core/install.mjs` | you, once | Puts all of the above into a game folder |
@@ -175,7 +179,7 @@ When two rules pull apart, the higher one wins.
 - **Plan first:** install GateKit into an empty folder and begin at stage 0 (Seed).
 - **Start first:** already building? Install GateKit into the game as it is. The AI writes down what exists, sets
   the stage to the earliest gate not yet approved, keeps building, and asks one scope question only when a request
-  would outgrow that stage (CORE.md, "Start-first games").
+  would outgrow that stage (RULES.md, "Start-first games").
 
 ## Lessons
 
@@ -194,7 +198,7 @@ signal to change a rule in `core/`. Lessons name your own games, so they live in
 GateKit is the core of a private game workshop, extracted after use on real games. The stages adapt a studio
 pipeline (concept, GDD, paper prototype, greybox, vertical slice, production) to one person and an AI: the gates
 stay, the time and paperwork shrink. Methods it borrows from, and what it leaves out, are listed in
-[`core/STAGES.md`](core/STAGES.md#which-method-goes-where). Rules change only from what use teaches: a problem met
+[`docs/METHOD.md`](docs/METHOD.md#which-method-goes-where). Rules change only from what use teaches: a problem met
 twice becomes a rule, a rule that does not help is deleted.
 
 ## Tests

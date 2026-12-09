@@ -20,8 +20,9 @@ test('a fresh game gets the core, its two files and a CLAUDE.md that imports the
     assert.equal(fs.readFileSync(path.join(game, '.gatekit/CORE.md'), 'utf8'), core);
     assert.match(fs.readFileSync(path.join(game, '.gatekit/DECISIONS.md'), 'utf8'), /## Project rules/);
     assert.ok(fs.existsSync(path.join(game, '.gatekit/LATER.md')));
-    assert.equal(fs.readFileSync(path.join(game, '.gatekit/STAGES.md'), 'utf8'),
-        fs.readFileSync(path.join(root, 'core', 'STAGES.md'), 'utf8'));
+    for (const f of ['STAGES.md', 'RULES.md', 'stages/0-seed.md', 'stages/5-delivery.md'])
+        assert.equal(fs.readFileSync(path.join(game, '.gatekit', f), 'utf8'),
+            fs.readFileSync(path.join(root, 'core', f), 'utf8'));
     assert.match(fs.readFileSync(path.join(game, 'GDD.md'), 'utf8'), /^STAGE: 0/);
     assert.equal(fs.readFileSync(path.join(game, 'CLAUDE.md'), 'utf8'), '@.gatekit/CORE.md\n');
     assert.match(core, /STAGE/);

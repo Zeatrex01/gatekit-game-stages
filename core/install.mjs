@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Puts GateKit into a game project: node core/install.mjs <game folder> [--dry-run]
-// Writes .gatekit/CORE.md, .gatekit/STAGES.md and .gatekit/stage-lock.mjs (GateKit owns them: replaced when they
+// Writes .gatekit/CORE.md, RULES.md, STAGES.md, stages/*.md and stage-lock.mjs (GateKit owns them: replaced when they
 // changed here), creates .gatekit/DECISIONS.md, .gatekit/LATER.md, .gatekit/NOTES.md and GDD.md only when missing (the game owns them:
 // never overwritten), and makes the project's AI read the core: an `@.gatekit/CORE.md` line in CLAUDE.md (created
 // if missing), and a line in AGENTS.md when that file exists.
@@ -63,7 +63,9 @@ const write = (rel, text, why) => {
 };
 const read = rel => (fs.existsSync(path.join(game, rel)) ? fs.readFileSync(path.join(game, rel), 'utf8') : null);
 
-for (const name of ['CORE.md', 'STAGES.md', 'stage-lock.mjs']) {
+const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'stage-lock.mjs',
+    ...fs.readdirSync(path.join(here, 'stages')).filter(f => f.endsWith('.md')).map(f => `stages/${f}`)];
+for (const name of OWNED) {
     const text = fs.readFileSync(path.join(here, name), 'utf8');
     const have = read(`.gatekit/${name}`);
     if (have === null) write(`.gatekit/${name}`, text, 'added');
@@ -91,7 +93,7 @@ for (const name of ['BOARD.md', 'README.md', 'NOW.md', 'STATUS.md', 'TODO.md']) 
     write(name, lines.join('\n'), 'pointer to GDD added');
 }
 
-// CORE.md is the one file loaded every session; STAGES.md is read on demand (CORE.md names it).
+// CORE.md is the one file loaded every session; RULES.md, STAGES.md and stages/ are read on demand (CORE.md names them).
 const claude = read('CLAUDE.md');
 if (claude === null) write('CLAUDE.md', `${IMPORT}\n`, 'added');
 else if (!claude.split(/\r?\n/).some(line => line.trim() === IMPORT)) {

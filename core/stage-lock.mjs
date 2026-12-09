@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stage lock for a game with GateKit (core/STAGES.md). Installed as .gatekit/stage-lock.mjs and run by Claude
+// Stage lock for a game with GateKit (core/STAGES.md, "The stage lock"). Installed as .gatekit/stage-lock.mjs and run by Claude
 // Code as a PreToolUse hook on Edit, Write, MultiEdit and NotebookEdit:
 //   node .gatekit/stage-lock.mjs hook          reads the hook JSON on stdin; exit 2 refuses the write
 //   node .gatekit/stage-lock.mjs check <file>  prints what the lock says about writing <file>
@@ -46,7 +46,7 @@ export function check(file, root) {
     if (stage <= 1) {
         return `Stage lock: ${dir} is at stage ${stage}. Code, scenes and models wait for stage 2 (greybox). ` +
             (stage === 1 ? `At stage 1 only ${PROTOTYPE} next to the GDD may be written (from the IN list). ` : '') +
-            `Make this stage's output or ask the owner to pass the gate (.gatekit/STAGES.md).`;
+            `Make this stage's output or ask the owner to pass the gate (.gatekit/stages/).`;
     }
     if (!approved) {
         return `Stage lock: ${dir} is at stage ${stage}, but GDD.md has no owner approval line ` +
