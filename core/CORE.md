@@ -8,8 +8,9 @@ Read this file at the start of every session. It is short on purpose: each line 
 Something playable the owner can open, test and judge, whose look and feel they like, reached by the best decision
 available. Fewer bugs and web best practice are not the goal; a rule that stops serving this goal is dropped.
 - **Success test:** the owner loses track of time while playing. Ask about that, not about "fun" in general.
-- **No habit hooks:** no daily rewards, streaks, timers or other designs that pull the player back without the
-  play itself being good.
+- **No habit hooks:** a reason to come back must be new play. Not returning costs nothing: no streak reset, no
+  reward that expires, no power lost by missing an event. Time pressure lives inside the play, not on the
+  calendar. Any return feature can be turned off. Full text: RULES.md, "No habit hooks".
 
 Talk to the owner in their language, short and plain; files the AI reads stay in English.
 
@@ -39,7 +40,7 @@ Rules 1 and 2 are the owner's. On 3 to 5 you may overrule the owner if you name 
 8. **Two options and a recommendation** for every decision.
 9. **IN list budget:** one core verb and at most two sub-actions.
 10. **Approval by playing:** greybox and the core mechanic only until stage 2 passes; no new art before stage 4.
-11. **Only the owner closes a gate**, after playing; only then write the `Approved:` line in `GDD.md`.
+11. **Only the owner closes a gate**, after playing; only then write `Approved: gate <n> · ...` in `GDD.md`.
 12. **At each gate:** move the STAGE line, add a CUT line, sort LATER.
 13. **Reference games:** at most two questions; write the one feel taken and the heavy layers left out.
 14. **Four checks before a gate** (from stage 2), reported as pass / fail / not run; they never close a gate.

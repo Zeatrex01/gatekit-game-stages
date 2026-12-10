@@ -29,7 +29,7 @@ fast** is even higher than in a studio. So **the gates of the process are kept; 
 | Greybox / blockout | weeks | Core only, greybox build | 1-2 days |
 | Vertical slice | months | Mechanics one by one, each a separate build | days |
 | Production, art pipeline | months to years | Dressing, side by side with the old | days to weeks |
-| Publisher approval, market test | weeks | Optional, only for a commercial release | — |
+| Publisher approval, market test, soft launch | weeks to months | Release (stage 6): hook clip, fit test, community, store testing, small soft launch | weeks |
 
 ## Kept and dropped
 
@@ -116,8 +116,18 @@ a rule, a rule that does not help is deleted.
 
 # Deliberately left out
 
-- Market tests, ad/CPI tests, soft launch, scale decision: a separate release path; opened only if a commercial
-  release is decided.
+- Market tests before the owner likes the game: they live in stage 6 (Release), opened only after stage 5 and only
+  if a commercial release is decided. The stage files name no platform; examples and sources live here: Poki
+  Playtesting (free player recordings) and Web Fit Test (about 10,000 players)
+  (https://sdk.poki.com/playtesting, https://sdk.poki.com/web-fit-test), CrazyGames limited launch, 7-21 days
+  (https://docs.crazygames.com), Google Play: new personal accounts need 12+ testers for 14 days in a row
+  (https://support.google.com/googleplay/android-developer/answer/14151465), soft launch practice (alpha for CPI
+  and day-1 retention; Supercell's soft launches and kills).
+- Habit hooks (daily login rewards, streaks, expiring rewards, calendar pressure): left out by the CORE goal.
+  Sources: Zagal et al. 2013, "Dark Patterns in the Design of Games" (temporal "playing by appointment");
+  "Level Up or Game Over: Exploring How Dark Patterns Shape Mobile Games" (https://arxiv.org/abs/2412.05039);
+  "Daily Quests or Daily Pests?" (Utrecht University; engagement rewards can help or harm the experience);
+  EU Digital Fairness Act proposal, 11 Nov 2026 (an option to turn off streaks; a proposal, not law).
 - Numeric score cards as a gate: the gate is a one-sentence decision. An optional scorecard record and AI
   player-profile tests live in `docs/SCORECARDS.md` and `docs/PLAYER_PROFILES.md`; they are evidence only.
 - Multi-page GDD, PRD, architecture document, user stories.

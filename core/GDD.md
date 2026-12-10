@@ -30,4 +30,4 @@ Stages and rules: `.gatekit/STAGES.md`. This page freezes at the stage 1 gate; l
 |---|---|---|
 
 ---
-Approved: <empty; the AI writes it only after the owner has played and clearly approved: `Approved: <name> YYYY-MM-DD (<link to or quote of the message>)`. The stage lock reads this line.>
+Approved: <empty; one line per passed gate, written by the AI only after the owner has played and clearly approved: `Approved: gate <n> · <name> YYYY-MM-DD (<link to or quote of the message>)`. The stage lock reads these lines: stage N needs gate N-1.>

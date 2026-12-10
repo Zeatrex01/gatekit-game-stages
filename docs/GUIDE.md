@@ -34,7 +34,7 @@ before it says yes.
 | The AI deciding what to work on | A `STAGE:` line at the top of `GDD.md`; the AI reads it every session and works only on that stage's question |
 | A growing feature list | An IN list of one core verb and at most two sub-actions; a third goes to `.gatekit/LATER.md` unless one leaves |
 | "Great idea, let's do it" | Before agreeing to a new feature, the AI states the strongest reason against it, then gives two options and a recommendation |
-| Code and art arriving too early | A stage lock (Claude Code hook) that refuses code before the greybox stage and 3D models before the dressing stage |
+| Code and art arriving too early | A stage lock (Claude Code hook on file tools and shell, plus a git pre-commit check) that refuses code before the greybox stage, code at stage N without the gate N-1 approval, and 3D models before the dressing stage |
 | The AI approving its own work | An `Approved:` line the AI may write only after the owner played and clearly said so, quoting that message |
 | Push-backs that vanish | One line per push-back in `.gatekit/DECISIONS.md`, so you can look back and see who was right |
 | Taste decided by the AI | Look, sound, feel and keep/drop are always the owner's; the AI may overrule only on scope, order of work and technical approach, and must name the rule |
@@ -67,7 +67,7 @@ Stage lock: my-game is at stage 0. Code, scenes and models wait for stage 2 (gre
 ask the owner to pass the gate (.gatekit/stages/).
 ```
 
-The owner approved the seed; at stage 1 the one playable rules file is allowed, nothing else:
+The owner approved the seed (`Approved: gate 0 · ...`); at stage 1 the one playable rules file is allowed, nothing else:
 
 ```text
 $ node .gatekit/stage-lock.mjs check prototype.html
@@ -81,12 +81,12 @@ The AI moved the line to stage 2 on its own, without the owner's word:
 
 ```text
 $ node .gatekit/stage-lock.mjs check src/main.js
-Stage lock: my-game is at stage 2, but GDD.md has no owner approval line ("Approved: <name> YYYY-MM-DD (<owner's
-message>)"). It is written, with a link to that message, after the owner has played and clearly approved; never on
-your own (.gatekit/STAGES.md).
+Stage lock: my-game is at stage 2, but GDD.md has no approval of gate 1 ("Approved: gate 1 · <name> YYYY-MM-DD
+(<owner's message>)"). It is written, with a link to or quote of that message, after the owner has played and
+clearly approved; never on your own (.gatekit/STAGES.md).
 ```
 
-After the owner played and said "go" (`Approved: alex 2026-12-08 ("played it, rules work, go")`), code opens and
+After the owner played and said "go" (`Approved: gate 1 · alex 2026-12-08 ("played it, rules work, go")`), code opens and
 art still waits:
 
 ```text
@@ -121,8 +121,8 @@ author.
 | It catches its own AI's mistakes, not always on the first try | The same party game, stage 0 | The AI read an indirect reply ("we need to try the idea") as approval and moved on; it was caught, reverted, and a plain yes was asked for. Not yet a rule: a candidate for "every gate needs an explicit yes" |
 
 **Not shown yet:** a game taken past the greybox stage under GateKit, a comparison of the same game made with and
-without it, and use by anyone other than its author. The lock guards Claude Code's file tools only, not shell
-commands or other AI tools.
+without it, and use by anyone other than its author. The lock checks Claude Code's file tools and the shell
+commands it runs; other AI tools and scripts that write on their own are caught when the files are committed.
 
 ## Install
 

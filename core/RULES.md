@@ -23,6 +23,21 @@ Add one line per lesson to .gatekit/NOTES.md: a friction with these rules, or so
 be kept. Date it, keep it to one sentence, and skip the session when there is nothing new. GateKit collects these
 lines from every game (`core/harvest.mjs`); a lesson seen in two games becomes a rule change.
 
+# Goal rules
+
+## No habit hooks
+
+A reason to come back must be new play: a new event, level, rival or challenge. Not returning costs the player
+nothing: no streak that resets, no reward that expires, no power or progress lost by missing an event (event
+rewards come back later or are cosmetic). Time pressure lives inside the play (a round timer, a race), not on the
+calendar (log in today or lose it). Any feature that calls the player back (notifications, events, reminders)
+can be turned off. Allowed: leaderboards, weekly events with new play, visiting other players. Not allowed: daily
+login rewards, streaks, countdown offers, rewards only for showing up.
+
+Why: such hooks raise short-term retention, but research on dark patterns in games links them to players feeling
+pressured and to harm to a game's reputation, and EU consumer rules are moving to let users switch streaks off.
+Sources are in GateKit's `docs/METHOD.md`.
+
 # The five rules
 
 When two rules pull apart, the higher one wins.
@@ -90,7 +105,8 @@ after it, one mechanic per build. Art a game already has stays; no new art enter
 ## Rule 11: only the owner closes a gate
 
 A gate closes only when the owner says so after playing, in chat or anywhere. Only then, never on your own, write
-`Approved: <name> YYYY-MM-DD (<link to or quote of that message>)` at the end of GDD.md; the stage lock
+`Approved: gate <n> · <name> YYYY-MM-DD (<link to or quote of that message>)` at the end of GDD.md, one line per
+passed gate (n = the stage whose gate closed); the stage lock
 (.gatekit/stage-lock.mjs) reads it.
 
 ## Rule 12: what happens at each gate
@@ -107,7 +123,7 @@ taken from it and the heavy layers left out (big-budget art, open world, story, 
 
 From stage 2, before asking the owner to play at a gate, report four checks as pass, fail or not run:
 
-- no OUT or LATER item entered the build;
+- no mechanic outside the IN list, and no OUT or LATER item, entered the build;
 - tuning lives in data files, not literals in render or UI code;
 - it boots and resets with no console errors or leftover state;
 - player, target and danger read apart without text or colour alone.

@@ -27,7 +27,7 @@ STAGE: 2 · Greybox   |   Gate: the owner plays 10 min and says "I like it"
 STAGE: 3 · Slice     |   Gate: keep/drop for each of 3 mechanics; slice 15 min
 ```
 
-# The six stages
+# The stages
 
 ## Stage table
 
@@ -39,26 +39,30 @@ STAGE: 3 · Slice     |   Gate: keep/drop for each of 3 mechanics; slice 15 min
 | 3 | **Slice** | Do the other mechanics make the core stronger? | The IN list mechanics are added one by one; tuning in data files; one level's worth of content | "Keep / drop" for each mechanic; at the end the slice is played for 15 min and liked | A mechanic not on the list |
 | 4 | **Dressing** | Do looks and sound suit the play? | Art, models, sound, UI, menus; each change side by side with the old | The owner likes the look | A new mechanic |
 | 5 | **Delivery** (optional) | Can someone else play it? | Package, store/itch page, screenshots, a few people playing | The owner publishes | — |
+| 6 | **Release** (optional, commercial) | Do strangers pick it, stay and gather? | Hook clip, fit test with numbers, a community home, store testing and soft launch; a drop line written before each test | Go / extend / drop after each step, against its drop line | Moving a drop line after the result; scaled paid ads before fit passes; habit hooks |
 
 ## One file per stage
 
 `stages/0-seed.md`, `stages/1-rules.md`, `stages/2-greybox.md`, `stages/3-slice.md`, `stages/4-dressing.md`,
-`stages/5-delivery.md`.
+`stages/5-delivery.md`, `stages/6-release.md`.
 
 # Gate rules
 
 ## The stage lock
 
-When GateKit is installed, `.gatekit/stage-lock.mjs` is added to Claude Code as a hook. At STAGE 0-1, code,
-scene and model files cannot be written; at stage 1 the one exception is `prototype.html` next to the GDD. From
-stage 2, if the end of the GDD has no `Approved: <name> YYYY-MM-DD (<owner's message>)` line, they still cannot be
-written; at stages 2-3 model files (art) cannot be written. It guards only the file tools, not shell commands.
+When GateKit is installed, `.gatekit/stage-lock.mjs` runs in three places: as a Claude Code hook on the file tools
+and on Bash, and as a git pre-commit hook, so a file written by the shell, another AI or a person is caught at the
+latest when it is committed. At STAGE 0-1, code, scene and model files cannot be written; at stage 1 the one
+exception is `prototype.html` next to the GDD, once gate 0 is approved. At stage N (from 2), they cannot be written
+until the GDD holds the approval of gate N-1. At stages 2-3, model files (art) cannot be written. A script that
+writes files on its own is caught only at commit.
 
 ## The approval line
 
-The owner works from chat or a phone and does not write to the file. So the AI writes the line, but only after
-the owner has played and clearly said "approved" or "pass", with a link to that message or a word-for-word quote
-in the brackets. Never without the owner's message, never by hint or silence.
+The owner works from chat or a phone and does not write to the file. So the AI writes one line per passed gate,
+`Approved: gate <n> · <name> YYYY-MM-DD (<owner's message>)`, but only after the owner has played and clearly said
+"approved" or "pass", with a link to that message or a word-for-word quote in the brackets. Never without the
+owner's message, never by hint or silence. An old line without `gate` counts as gate 1 only.
 
 ## Time is fixed, scope bends
 
@@ -68,7 +72,7 @@ If a stage runs past its estimated time, the time is not extended; scope is cut 
 
 From stage 2 on, before the owner plays, the AI reports each as passed / failed / not run:
 
-- nothing from OUT or LATER entered;
+- nothing outside the IN list, nor from OUT or LATER, entered;
 - tuning lives in data files;
 - the game opens without console errors and resets cleanly;
 - player, target and danger read apart without text or colour alone.

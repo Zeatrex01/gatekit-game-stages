@@ -43,6 +43,7 @@ Prefer to do it by hand? With Node.js 20+: `node core/install.mjs <your game fol
 3. **Slice:** do the other mechanics make the core stronger?
 4. **Dressing:** do looks and sound suit the play?
 5. **Delivery** (optional): can someone else play it?
+6. **Release** (optional, commercial): do strangers pick it, stay and gather around it?
 
 ## More
 

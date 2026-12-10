@@ -48,5 +48,5 @@
 <line x1="1092" y1="144" x2="1256" y2="144" stroke="#d0d7de"/>
 <text x="1092" y="164" font-size="11.5" font-weight="600" fill="#57606a">GATE</text>
 <text x="1092" y="182" font-size="11.5" fill="#1f2328">Owner publishes (optional)</text>
-<text x="20" y="224" font-size="12.5" fill="#57606a">Stage lock (Claude Code hook): no code before stage 2 except prototype.html at stage 1; from stage 2, code only after an Approved: line; no 3D models before stage 4.</text>
+<text x="20" y="224" font-size="12.5" fill="#57606a">Stage lock (Claude Code hook): no code before stage 2 except prototype.html at stage 1; from stage N (2+), code only after the gate N-1 approval line; also checked on shell writes and at commit; no 3D models before stage 4.</text>
 </svg>

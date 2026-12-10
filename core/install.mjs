@@ -113,10 +113,35 @@ if (settings && !JSON.stringify(settings).includes('.gatekit/stage-lock.mjs')) {
     settings.hooks ??= {};
     settings.hooks.PreToolUse ??= [];
     settings.hooks.PreToolUse.push({
-        matcher: 'Edit|Write|MultiEdit|NotebookEdit',
+        matcher: 'Edit|Write|MultiEdit|NotebookEdit|Bash',
         hooks: [{ type: 'command', command: LOCK, timeout: 10 }],
     });
     write('.claude/settings.json', `${JSON.stringify(settings, null, 2)}\n`, 'stage lock added');
+}
+// An older install matched file tools only: add Bash so shell writes are checked too.
+if (settings && JSON.stringify(settings).includes('.gatekit/stage-lock.mjs')) {
+    let widened = false;
+    for (const entry of settings.hooks?.PreToolUse ?? []) {
+        const ours = (entry.hooks ?? []).some(h => String(h.command).includes('.gatekit/stage-lock.mjs'));
+        if (ours && entry.matcher === 'Edit|Write|MultiEdit|NotebookEdit') { entry.matcher += '|Bash'; widened = true; }
+    }
+    if (widened) write('.claude/settings.json', `${JSON.stringify(settings, null, 2)}\n`, 'stage lock now checks Bash');
+}
+
+// The same lock at commit time, for any writer (shell, another AI, a person). An existing pre-commit hook is kept.
+const PRECOMMIT = `#!/bin/sh
+# GateKit stage lock: refuses a commit holding a file the current stage forbids (.gatekit/STAGES.md).
+node .gatekit/stage-lock.mjs staged
+`;
+if (fs.existsSync(path.join(game, '.git')) && fs.statSync(path.join(game, '.git')).isDirectory()) {
+    const hook = read('.git/hooks/pre-commit');
+    if (hook === null) {
+        write('.git/hooks/pre-commit', PRECOMMIT, 'commit lock added');
+        if (!dryRun) fs.chmodSync(path.join(game, '.git/hooks/pre-commit'), 0o755);
+    } else if (!hook.includes('.gatekit/stage-lock.mjs')) {
+        notes.push('A pre-commit hook already exists; add this line to it for the commit lock: ' +
+            'node .gatekit/stage-lock.mjs staged');
+    }
 }
 
 const agents = read('AGENTS.md');

@@ -1,4 +1,4 @@
-# Stage 5: Delivery** (optional)
+# Stage 5: Delivery (optional)
 
 Open this file when the `STAGE:` line says 5. Shared gate rules (lock, approval line, checks, going back) are in `.gatekit/STAGES.md`.
 
@@ -18,6 +18,12 @@ The owner publishes
 
 —
 
+## Watching strangers cheaply
+
+Friends playing a link count. Some web platforms record real players trying a build for free; a recording shows
+where a stranger gets stuck without anyone explaining.
+
 ## Not part of this stage
 
-Market tests, ad/CPI tests, soft launch and a scale decision are a separate release path, opened only if a commercial release is decided.
+Market tests, ad/CPI tests, community, store and soft launch are stage 6 (Release), opened only if a commercial
+release is decided.
