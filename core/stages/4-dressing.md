@@ -26,3 +26,24 @@ A new mechanic
 ## Art pipeline (from stage 1)
 
 From stage 1 on, collecting references and trying styles is free, but nothing enters the game before stage 4.
+
+## Art bible (one page, before the first asset)
+
+Write `ART-BIBLE.md`: a one-sentence style; at most 6 base colors with hex values and what each means in play; how an enemy, a friend and a hazard differ by silhouette alone; UI rules (smallest tap target, font, contrast); which events get feedback (effect, sound, shake) and which get none; at least 3 things you will not do. A choice with no reason behind it is marked "taste, untested".
+
+## Asset ledger
+
+Every asset that is not made inside the project gets a line in `ASSETS.md`: file, source address, author, license, date checked. Accept only licenses that clearly allow use in a commercial game, verified on the asset's own page. Reject anything unclear, "personal use only", or taken from a game, film, brand or fan work. Do not use photos of real people. An asset without a complete line is removed before the gate. Self-made assets get a line saying so.
+
+## Checks before the gate (in addition to the four checks)
+
+Run each and write the result; if one cannot be run, write "not run" and why.
+
+1. Grayscale: the main screen in grayscale still separates enemy, friend, hazard and reward.
+2. Silhouette: each unit type is told apart by outline alone.
+3. Three seconds: write what a stranger should understand in three seconds, then list what on screen contradicts it.
+4. Phone size: at a narrow phone width every tap target meets the UI rule and no text is below the minimum.
+5. Rules untouched: the rules are the same as in the stage 3 build. Any change is a fail.
+6. Licenses: every ledger line is complete.
+
+Whether it looks good is the owner's call. An AI can run these checks; it cannot judge taste.
