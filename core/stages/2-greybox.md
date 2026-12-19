@@ -25,4 +25,8 @@ Models, textures, UI decoration, a 2nd mechanic
 
 ## Art outside the game
 
-From stage 1 on, collecting references and trying styles is free, but nothing enters the game before stage 4.
+From stage 1 on, collecting references and trying styles is free, but new production art waits for stage 4.
+
+## FEEL.md · current check
+
+Run Test A with one integrated interaction using proxy movement, state cues and temporary audio. Compare one variable with the baseline, including interrupted actions, muted and reduced-motion play. Record what remains untested.

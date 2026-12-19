@@ -47,3 +47,7 @@ Run each and write the result; if one cannot be run, write "not run" and why.
 6. Licenses: every ledger line is complete.
 
 Whether it looks good is the owner's call. An AI can run these checks; it cannot judge taste.
+
+## FEEL.md · current check
+
+Compare the dressed version to the accepted greybox at gameplay scale. Verify timing, contrast and the next input under load. Undo misleading or masking cues even if a still looks better.

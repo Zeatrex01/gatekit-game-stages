@@ -56,3 +56,7 @@ No playable prototype, game code, scenes, production models, rigs or final asset
 Only after all four reviews and explicit gate 0 approval advance to stage 1 (rules). Keep the
 existing stage gates. Stage 2 uses proxies sized to the approved plan. At stage 4 build one central
 model first and compare it to the approved sheets in motion and at gameplay scale before scaling up.
+
+## FEEL.md · current check
+
+For each illustrated direction show one action and its consequence, the anticipated sound and motion, and what remains worth doing after the reveal. At style review hold the action fixed. At model and technical review show the pose change, contact and reset. Use stills or annotated beats only.

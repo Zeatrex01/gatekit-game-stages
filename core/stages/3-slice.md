@@ -22,3 +22,7 @@ A mechanic not on the list
 
 - Helps: Adding a mechanic and changing tuning is cheap
 - Trap: Because it is cheap, a new mechanic every round: **scope creep**; a bot's or the AI's "weakest spot" pick replacing the owner's play
+
+## FEEL.md · current check
+
+Run Test B with familiar and changed situations using the same verb. Record the voluntary next choice or satisfying ending separately from first impressions. Repetition alone does not prove enjoyment.

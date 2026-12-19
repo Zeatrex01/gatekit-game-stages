@@ -11,6 +11,8 @@ Stages and rules: `.gatekit/STAGES.md`. This page freezes at the stage 1 gate; l
 - **Promise (one sentence):**
 - **Core loop (30 s):**
 - **Target feeling (1-2 words):**
+- **Player prediction / observable consequence / unwanted feeling:**
+- **Reason to continue after familiarity, or intended ending:**
 - **Reference games (2):** for each, the single feel taken / the heavy layers left out
 - **Platform:**
 - **We drop it if:**

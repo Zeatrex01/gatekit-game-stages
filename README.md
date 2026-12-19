@@ -6,6 +6,12 @@ GateKit is a few plain rule files you add to a game project. They keep the AI th
 at a time: it works only on that stage's question, pushes back when a request would grow the game too early,
 and never moves on by itself. Only you open the next stage, by choosing the visual direction before production and playing later builds.
 
+## 0.5.1 · Game feel and continued play
+
+[FEEL.md](core/FEEL.md) connects the visual promise, control, animation, sound and consequences.
+Test one interaction before final art, then observe what remains after familiarity. No extra gate.
+[Research and limits](docs/FEEL-RESEARCH.md). Rerun the installer to update a local project.
+
 ## 0.5 · Start with a rough idea
 
 Describe the fantasy in your own words. The agent compares illustrated gameplay concepts, waits for

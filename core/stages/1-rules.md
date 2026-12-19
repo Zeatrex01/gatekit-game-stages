@@ -30,3 +30,7 @@ Code other than the prototype, art
 3. Where are risk and reward?
 4. Which choice the player makes really matters?
 5. What can we take out without breaking the game? (That thing leaves the IN list.)
+
+## FEEL.md · current check
+
+Walk through a success and a near miss. Define input acceptance, commitment, actual outcome, interruption, control return and what the player can infer. Pick one success sign and one regression.

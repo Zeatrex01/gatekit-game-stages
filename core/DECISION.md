@@ -3,6 +3,8 @@
 The assistant does this internally. No forms, numerical score or extra approval ceremony.
 Carry the result between stages. For a narrow fix keep the task narrow.
 
+For core changes use FEEL.md. Protect both the immediate interaction and its purpose after novelty.
+
 1. Read the current build, accepted choices and owner intent. Identify the player action and
    experience to protect when goals conflict. Distinguish reports, observations and assumptions.
    For a symptom consider two causes. For a pitch name a testable promise.

@@ -27,3 +27,7 @@ where a stranger gets stuck without anyone explaining.
 
 Market tests, ad/CPI tests, community, store and soft launch are stage 6 (Release), opened only if a commercial
 release is decided.
+
+## FEEL.md · current check
+
+Check the key event on the target device. Separate first impressions, unaided continuation, prompted retests and actual returns. Report missing evidence.

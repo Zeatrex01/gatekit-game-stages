@@ -65,7 +65,7 @@ const write = (rel, text, why) => {
 };
 const read = rel => (fs.existsSync(path.join(game, rel)) ? fs.readFileSync(path.join(game, rel), 'utf8') : null);
 
-const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'DECISION.md', 'stage-lock.mjs',
+const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'DECISION.md', 'FEEL.md', 'stage-lock.mjs',
     ...fs.readdirSync(path.join(here, 'stages')).filter(f => f.endsWith('.md')).map(f => `stages/${f}`)];
 for (const name of OWNED) {
     const text = fs.readFileSync(path.join(here, name), 'utf8');

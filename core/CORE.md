@@ -10,6 +10,9 @@ concept, style, central models, technical sheets. Stop at each for the owner's e
 These review boards are allowed before stage 4. No production or skip request overrides discovery.
 A selection advances only the current review. Never treat a recommendation as approval.
 
+For central actions read `.gatekit/FEEL.md` alongside the current stage. Track the sensory promise,
+control and world reaction together. Test voluntary continuation separately. No extra approval step.
+
 ## Goal
 
 Something playable the owner can open, test and judge, whose look and feel they like, reached by the best decision

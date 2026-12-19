@@ -37,3 +37,7 @@ After each step the owner decides go / extend / drop against the drop line writt
 - Helps: clip variants, store page text, reading test data.
 - Trap: building meta and live operations before strangers like the core; reading comments as votes instead of
   numbers; a liked game still fails its numbers, and dropping it then is the method working.
+
+## FEEL.md · current check
+
+Use Test B evidence definitions. Report eligible denominators and full observation windows. Separate acquisition from voluntary return. Respect finite games, no habit hooks and existing release authorization.

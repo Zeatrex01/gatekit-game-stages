@@ -29,6 +29,10 @@ STAGE: 3 · Slice     |   Gate: keep/drop for each of 3 mechanics; slice 15 min
 
 # The stages
 
+Use FEEL.md throughout. The stage 0 boards remain non-playable. Greybox includes provisional
+movement, sound and readable reactions for the core rule. Slice tests voluntary continuation.
+Neither adds production assets or an approval shortcut.
+
 ## Stage table
 
 | # | Stage | One question | Output | Exit gate | Forbidden |
