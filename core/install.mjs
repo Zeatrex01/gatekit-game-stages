@@ -3,7 +3,7 @@
 // Writes .gatekit/CORE.md, RULES.md, STAGES.md, stages/*.md and stage-lock.mjs (GateKit owns them: replaced when they
 // changed here), creates .gatekit/DECISIONS.md, .gatekit/LATER.md, .gatekit/NOTES.md and GDD.md only when missing (the game owns them:
 // never overwritten), and makes the project's AI read the core: an `@.gatekit/CORE.md` line in CLAUDE.md (created
-// if missing), and a line in AGENTS.md when that file exists.
+// if missing), and a line in AGENTS.md even on a fresh install.
 // GDD.md is the one home of the goal and the next step: the game's old planning files (BOARD.md, README.md,
 // NOW.md, STATUS.md, TODO.md) get one line under their title that points to it, so nothing is kept twice.
 // Running it again is safe: it only reports what it changed. A real run also adds the game to the owner's local
@@ -65,7 +65,7 @@ const write = (rel, text, why) => {
 };
 const read = rel => (fs.existsSync(path.join(game, rel)) ? fs.readFileSync(path.join(game, rel), 'utf8') : null);
 
-const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'stage-lock.mjs',
+const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'DECISION.md', 'stage-lock.mjs',
     ...fs.readdirSync(path.join(here, 'stages')).filter(f => f.endsWith('.md')).map(f => `stages/${f}`)];
 for (const name of OWNED) {
     const text = fs.readFileSync(path.join(here, name), 'utf8');
@@ -78,6 +78,11 @@ if (read('.gatekit/DECISIONS.md') === null) write('.gatekit/DECISIONS.md', DECIS
 if (read('.gatekit/LATER.md') === null) write('.gatekit/LATER.md', LATER, 'added');
 if (read('.gatekit/NOTES.md') === null) write('.gatekit/NOTES.md', NOTES, 'added');
 const notes = [];
+// Preserve approved, in-progress games. A fresh or unapproved seed always gets discovery.
+const oldGdd = read('GDD.md');
+if ((oldGdd === null || /^STAGE:\s*0\b/m.test(oldGdd)) && read('.gatekit/discovery-v05') === null) {
+    write('.gatekit/discovery-v05', 'Visual discovery required. See STAGES.md.\n', 'added');
+}
 if (read('GDD.md') === null) {
     write('GDD.md', fs.readFileSync(path.join(here, 'GDD.md'), 'utf8'), 'added');
     if (hasBuild(game)) notes.push('This game already has a build: STAGE = the earliest unapproved gate; the build ' +
@@ -145,7 +150,8 @@ if (fs.existsSync(path.join(game, '.git')) && fs.statSync(path.join(game, '.git'
 }
 
 const agents = read('AGENTS.md');
-if (agents !== null && !agents.includes('.gatekit/CORE.md')) {
+if (agents === null) write('AGENTS.md', AGENTS_LINE + '\n', 'added');
+else if (!agents.includes('.gatekit/CORE.md')) {
     write('AGENTS.md', `${agents}${agents.endsWith('\n') ? '' : '\n'}\n${AGENTS_LINE}\n`, 'core line added');
 }
 

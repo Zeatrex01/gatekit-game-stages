@@ -3,6 +3,13 @@
 Read this file at the start of every session. It is short on purpose: each line is a rule; the full text is in
 `.gatekit/RULES.md` under the same name. Open a section there only when you need it.
 
+## Start with the current decision
+For every pitch or gameplay change apply `.gatekit/DECISION.md` once, without a form.
+At stage 0 immediately follow `.gatekit/stages/0-seed.md`. Present actual visual choices in order:
+concept, style, central models, technical sheets. Stop at each for the owner's explicit choice.
+These review boards are allowed before stage 4. No production or skip request overrides discovery.
+A selection advances only the current review. Never treat a recommendation as approval.
+
 ## Goal
 
 Something playable the owner can open, test and judge, whose look and feel they like, reached by the best decision
@@ -39,15 +46,15 @@ Rules 1 and 2 are the owner's. On 3 to 5 you may overrule the owner if you name 
 7. **Reason against first:** the strongest reason against a new feature, in one line, then a recommendation.
 8. **Two options and a recommendation** for every decision.
 9. **IN list budget:** one core verb and at most two sub-actions.
-10. **Approval by playing:** greybox and the core mechanic only until stage 2 passes; no new art before stage 4.
-11. **Only the owner closes a gate**, after playing; only then write `Approved: gate <n> · ...` in `GDD.md`.
+10. **Approval by playing:** greybox and the core mechanic only until stage 2 passes; no production art before stage 4.
+11. **Only the owner closes a gate**, after visual review at stage 0, play thereafter; only then write `Approved: gate <n> · ...` in `GDD.md`.
 12. **At each gate:** move the STAGE line, add a CUT line, sort LATER.
 13. **Reference games:** at most two questions; write the one feel taken and the heavy layers left out.
 14. **Four checks before a gate** (from stage 2), reported as pass / fail / not run; they never close a gate.
 
 ## Pushing back
 
-When a request trips a rule, push back once, before the work: the problem, your suggestion, which rule. If the
+When a request trips a rule, push back once, before the work: the problem, your suggestion, which rule. Within the current gate, if the
 owner insists, do their version. Log it in `.gatekit/DECISIONS.md`. Details: RULES.md, "Pushing back" and "How a
 disagreement ends".
 

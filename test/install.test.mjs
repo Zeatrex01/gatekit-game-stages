@@ -82,14 +82,15 @@ test('the installer adds the stage lock hook once and keeps existing settings', 
     assert.ok(fs.existsSync(path.join(game, '.gatekit/stage-lock.mjs')));
 });
 
-test('the stage lock follows the STAGE line and the approval of the gate before it', () => {
+test('upgrading a legacy game past discovery preserves its original approval rules', () => {
     const game = tmp();
+    fs.writeFileSync(path.join(game, 'GDD.md'), 'STAGE: 2 · Greybox\n');
     run(game);
     const lock = path.join(game, '.gatekit/stage-lock.mjs');
     const check = file => spawnSync(process.execPath, [lock, 'check', path.join(game, file)],
         { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: game } }).status;
     const gdd = path.join(game, 'GDD.md');
-    assert.equal(check('src/main.js'), 2, 'stage 0 refuses code');
+    assert.equal(check('src/main.js'), 2, 'stage 2 needs approval');
     assert.equal(check('notes.md'), 0, 'markdown stays open');
     assert.equal(check('.gatekit/stage-lock.mjs'), 0, "GateKit's own files stay open");
     fs.writeFileSync(gdd, 'STAGE: 2 · Greybox\n');

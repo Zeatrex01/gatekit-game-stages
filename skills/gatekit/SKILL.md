@@ -1,6 +1,6 @@
 ---
 name: gatekit
-description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by playing. Use when the user asks to install, set up or update GateKit, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
+description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by visual selection at seed and play thereafter. Use when the user asks to install, set up or update GateKit, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
 ---
 
 # List the owner's games
@@ -32,9 +32,11 @@ machine.
 4. If the game already has a build, write a few lines in `GDD.md` on what exists and set the `STAGE:` line to the
    earliest stage the owner has not approved (`.gatekit/RULES.md`, "Start-first games").
 5. Tell the owner, in their language and in three lines at most: GateKit is installed, the current stage and its
-   question, and that the next stage opens only when they play and say so.
+   question, and that the next stage opens only after their explicit visual choices at seed and play thereafter.
+6. With a pitch at stage 0, apply .gatekit/DECISION.md and .gatekit/stages/0-seed.md immediately.
+   Show illustrated concepts first and wait. Never auto-select a style, lineup or technical plan.
 
 ## Limits
 
-- Do not write an `Approved:` line yourself; only the owner's explicit word after playing does that.
+- Do not write an `Approved:` line yourself; only explicit owner approval after visual seed review or subsequent play authorizes the record.
 - Do not delete or move the game's existing files; the installer only adds a pointer line to old planning files.

@@ -67,7 +67,7 @@ Stage lock: my-game is at stage 0. Code, scenes and models wait for stage 2 (gre
 ask the owner to pass the gate (.gatekit/stages/).
 ```
 
-The owner approved the seed (`Approved: gate 0 · ...`); at stage 1 the one playable rules file is allowed, nothing else:
+After choosing an illustrated concept, style, central models and technical sheets in order, the owner approved the seed (`Approved: gate 0 · ...`); at stage 1 the one playable rules file is allowed, nothing else:
 
 ```text
 $ node .gatekit/stage-lock.mjs check prototype.html

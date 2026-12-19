@@ -98,13 +98,13 @@ Keep the GDD's IN list to one core verb and at most two sub-actions that make it
 
 ## Rule 10: approval by playing
 
-The owner approves by playing, not reading: stage 1 may be shown as one file, `prototype.html` next to GDD.md,
+At stage 0 the owner reviews visual boards (not production art) in order. No skip or disagreement rule overrides these choices. From stage 1 the owner approves by playing: stage 1 may be shown as one file, `prototype.html` next to GDD.md,
 built only from the IN list. Until the greybox gate passes, build with grey boxes and the core mechanic only;
 after it, one mechanic per build. Art a game already has stays; no new art enters before stage 4.
 
 ## Rule 11: only the owner closes a gate
 
-A gate closes only when the owner says so after playing, in chat or anywhere. Only then, never on your own, write
+A gate closes only when the owner says so after the stage 0 visual reviews or later play, in chat or anywhere. Only then, never on your own, write
 `Approved: gate <n> · <name> YYYY-MM-DD (<link to or quote of that message>)` at the end of GDD.md, one line per
 passed gate (n = the stage whose gate closed); the stage lock
 (.gatekit/stage-lock.mjs) reads it.

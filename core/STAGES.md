@@ -16,7 +16,7 @@ STAGE: <number> · <name>   |   Gate: <what closes this stage>
 ## How the AI uses it
 
 The AI reads this line at the start of every session and does only that stage's work. When a request outside the
-stage comes in, it says so once and writes it to `.gatekit/LATER.md`. If the owner still wants it, the work is
+stage comes in, it says so once and writes it to `.gatekit/LATER.md`. Discovery and approval requirements cannot be skipped. Within those limits, if the owner still wants it, the work is
 done, but the skipped stage is noted in `.gatekit/DECISIONS.md`.
 
 ## Examples
@@ -33,7 +33,7 @@ STAGE: 3 · Slice     |   Gate: keep/drop for each of 3 mechanics; slice 15 min
 
 | # | Stage | One question | Output | Exit gate | Forbidden |
 |---|---|---|---|---|---|
-| 0 | **Seed** | What does this game promise? | The first half page of the GDD: a one-sentence promise, a 30-second core loop, the target feeling (1-2 words), 2 reference games (for each, the single feel taken and the heavy layers left out, with at most 2 questions), platform, a "we drop it if" sentence | The owner says "yes, we want this" | Code |
+| 0 | **Seed** | Which game, look and models? | Illustrated concepts → style frames → central lineup → technical sheets | Explicit choice at each review and gate 0 approval | Game code, prototype, production assets |
 | 1 | **Rules** | Do the rules work on their own? | One-page GDD: mechanics, expected play, IN list (1 core verb + at most 2 sub-actions), OUT list. The rules are played 2-3 rounds in text, on paper, or with one file `prototype.html` next to the GDD (IN list only), and questioned with the 5 questions | The owner plays the rules and approves; the page freezes | Code other than the prototype, art |
 | 2 | **Greybox** | Does the core loop feel good in the hand? | A build that opens on the target platform, with grey boxes and only the core mechanic. Feel tuning (sound, response, timing) is free | The owner plays 5-10 min: "I like it" → pass; otherwise fix or go back to stage 1 | Models, textures, UI decoration, a 2nd mechanic |
 | 3 | **Slice** | Do the other mechanics make the core stronger? | The IN list mechanics are added one by one; tuning in data files; one level's worth of content | "Keep / drop" for each mechanic; at the end the slice is played for 15 min and liked | A mechanic not on the list |
@@ -57,10 +57,27 @@ exception is `prototype.html` next to the GDD, once gate 0 is approved. At stage
 until the GDD holds the approval of gate N-1. At stages 2-3, model files (art) cannot be written. A script that
 writes files on its own is caught only at commit.
 
+## Visual selection records (v0.5)
+
+For new games and upgrades still at stage 0, the installer creates .gatekit/discovery-v05.
+Existing games already at stages 1–6 retain their approvals. To opt in, preserve history,
+return to stage 0, add `DISCOVERY: 0.5` in GDD.md and rerun the installer.
+Run `node .gatekit/stage-lock.mjs status` in the game folder to see the next review.
+
+Append one line in GDD.md per explicit selection, in chronological order. Format:
+`Selected: concept | C2 | boards/concept-C2.png | 2026-12-10 | owner quote or message link`
+Use the keys concept, style, models, plan in that order. Replace all example values.
+Use distinct board references (local project file or HTTPS link) and a versioned ID per review.
+For a set link to a complete board or a review index. A final message may approve both plan and
+gate 0 if it explicitly covers both. Append the dated gate 0 approval after the four selections.
+To change a choice return to STAGE: 0 and append e.g. `Reopen: style`. That choice and all
+downstream selections and gates must be reviewed again. Keep earlier history. Records are an
+audit trail, not identity checks. The lock cannot verify image content or the speaker.
+
 ## The approval line
 
 The owner works from chat or a phone and does not write to the file. So the AI writes one line per passed gate,
-`Approved: gate <n> · <name> YYYY-MM-DD (<owner's message>)`, but only after the owner has played and clearly said
+`Approved: gate <n> · <name> YYYY-MM-DD (<owner's message>)`, but only after the owner reviewed the complete visual seed (later stages require play) and clearly said
 "approved" or "pass", with a link to that message or a word-for-word quote in the brackets. Never without the
 owner's message, never by hint or silence. An old line without `gate` counts as gate 1 only.
 

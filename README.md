@@ -4,7 +4,17 @@
 
 GateKit is a few plain rule files you add to a game project. They keep the AI that builds with you on one stage
 at a time: it works only on that stage's question, pushes back when a request would grow the game too early,
-and never moves on by itself. Only you open the next stage, by playing the game and saying so.
+and never moves on by itself. Only you open the next stage, by choosing the visual direction before production and playing later builds.
+
+## 0.5 · Start with a rough idea
+
+Describe the fantasy in your own words. The agent compares illustrated gameplay concepts, waits for
+your pick, then shows style frames, central model variants and technical sheets in separate reviews.
+You choose each time. No form, prototype or production models before the decisions.
+See [the visual workflow](core/stages/0-seed.md), [decision method](core/DECISION.md) and
+[selection records](core/STAGES.md#visual-selection-records-v05). A host with image generation
+or supplied visual boards is needed. GateKit itself does not render images.
+Rerun the installer to upgrade. Existing approved projects keep their stage.
 
 ## Who it is for
 

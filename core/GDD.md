@@ -1,4 +1,5 @@
-STAGE: 0 · Seed   |   Gate: the owner approves the promise, the loop and the "we drop it if" sentence
+STAGE: 0 · Seed   |   Gate: concept → style → models → technical plan + seed
+DISCOVERY: 0.5
 
 # <Game name>: one-page GDD
 
@@ -13,6 +14,8 @@ Stages and rules: `.gatekit/STAGES.md`. This page freezes at the stage 1 gate; l
 - **Reference games (2):** for each, the single feel taken / the heavy layers left out
 - **Platform:**
 - **We drop it if:**
+
+## Visual decisions (agent records choices here, see .gatekit/STAGES.md)
 
 ## Rules (stage 1)
 
@@ -30,4 +33,4 @@ Stages and rules: `.gatekit/STAGES.md`. This page freezes at the stage 1 gate; l
 |---|---|---|
 
 ---
-Approved: <empty; one line per passed gate, written by the AI only after the owner has played and clearly approved: `Approved: gate <n> · <name> YYYY-MM-DD (<link to or quote of the message>)`. The stage lock reads these lines: stage N needs gate N-1.>
+Approved: <empty; one line per passed gate, written by the AI only after the owner has reviewed the seed or played the build and clearly approved: `Approved: gate <n> · <name> YYYY-MM-DD (<link to or quote of the message>)`. The stage lock reads these lines: stage N needs gate N-1.>
