@@ -6,6 +6,34 @@ GateKit is a few plain rule files you add to a game project. They keep the AI th
 at a time: it works only on that stage's question, pushes back when a request would grow the game too early,
 and never moves on by itself. Only you open the next stage, by choosing the visual direction before production and playing later builds.
 
+## 0.5.5 · Protect what works
+
+Before replacing a mechanic, preserve both its approved look and the choice it gave the player.
+Compare the same action in motion, check what happens on interruption and look for unprompted
+reuse outside a prepared scene. [The review guide](core/FEEL.md) separates automated routes from
+player observations. The seven stages keep their current approvals. Status now includes a review focus.
+
+## Local Codex
+
+For game work across folders, use Node.js 20+ and a trusted, permanent checkout. Run once per Codex profile.
+
+```sh
+git clone https://github.com/Zeatrex01/gatekit-game-stages.git
+cd gatekit-game-stages
+node core/codex.mjs install --dry-run
+node core/codex.mjs install
+node core/codex.mjs status
+```
+
+If you already have this checkout, use `git pull --ff-only` there instead of cloning it again.
+Open a **new Codex session**. The optional command adds one game-only block to your active global
+instructions. It points to this checkout, so keep it in place. It does not edit any game, install
+hooks, fetch updates or send data. After moving or updating the checkout rerun the install command.
+Undo with `node core/codex.mjs remove`. [Setup, scope and verification](docs/GUIDE.md#local-codex).
+
+For a single game, `node core/install.mjs "<game folder>"` installs or refreshes project rules and the
+existing project hooks. This is independent of global setup. Existing copies only update when refreshed.
+
 ## 0.5.1 · Game feel and continued play
 
 [FEEL.md](core/FEEL.md) connects the visual promise, control, animation, sound and consequences.

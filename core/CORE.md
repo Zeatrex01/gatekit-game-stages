@@ -10,8 +10,14 @@ concept, style, central models, technical sheets. Stop at each for the owner's e
 These review boards are allowed before stage 4. No production or skip request overrides discovery.
 A selection advances only the current review. Never treat a recommendation as approval.
 
-For central actions read `.gatekit/FEEL.md` alongside the current stage. Track the sensory promise,
-control and world reaction together. Test voluntary continuation separately. No extra approval step.
+For every game task read “Preserve the action and the reason to use it” in `.gatekit/FEEL.md`
+alongside the current stage and relevant project notes. Protect approved appearance and player choices.
+Apply only the checks affected by this request. Keep advice and review read-only. In a new concept
+describe predicted outcomes. In a playable build compare the same action before and after and test
+ordinary play separately from practice. Keep automated and human evidence distinct. No extra gate.
+From the game root, `node .gatekit/stage-lock.mjs status` reports the current review and focus.
+Before production check each intended target with `node .gatekit/stage-lock.mjs check <path>`.
+Respect the stage rules even when a file type has no lock. Never run untrusted project scripts.
 
 ## Goal
 
@@ -37,7 +43,7 @@ Talk to the owner in their language, short and plain; files the AI reads stay in
 
 1. **Nothing is lost.** Ask before anything that cannot be undone; archive instead of deleting.
 2. **Taste is the owner's.** Look, sound, feel, the promised experience and keep / shelve / drop are their call.
-3. **Always playable.** Every session ends with a build the owner can open; say how.
+3. **Always playable.** Keep an existing build playable. For authorized production, say how to open it. Respect planning and review boundaries.
 4. **Smallest scope.** The smallest thing that answers the question; a new system goes to `.gatekit/LATER.md`.
 5. **Craft.** One change at a time against a kept baseline; report exactly what was tested.
 
@@ -63,7 +69,7 @@ disagreement ends".
 
 ## End of a session
 
-- One line per new lesson in `.gatekit/NOTES.md`, dated.
+- During authorized edits record game-specific lessons in `.gatekit/NOTES.md`, dated. For a read-only review report findings in chat.
 - Last line to the owner: what is playable now, how to open it, the current STAGE, the number of push-backs.
 
 ## Where things are

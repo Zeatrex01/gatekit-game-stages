@@ -29,7 +29,8 @@ if (!fs.existsSync(game) || !fs.statSync(game).isDirectory()) {
 }
 
 const IMPORT = '@.gatekit/CORE.md';
-const AGENTS_LINE = 'Read `.gatekit/CORE.md` first: the GateKit core (who decides what, when to push back, the principles).';
+const LEGACY_LINE = 'Read `.gatekit/CORE.md` first: the GateKit core (who decides what, when to push back, the principles).';
+const AGENTS_LINE = 'Read `.gatekit/CORE.md` first for game tasks. Apply `.gatekit/FEEL.md` and the current GDD.md stage automatically. Preserve the approved action and its consequences. Keep advice and reviews read-only. Separate bot evidence from player observations.';
 const DECISIONS = `# Decisions
 
 One line per push-back: what the owner asked, what was done instead, why, and the owner's answer.
@@ -64,6 +65,18 @@ const write = (rel, text, why) => {
     fs.writeFileSync(file, text);
 };
 const read = rel => (fs.existsSync(path.join(game, rel)) ? fs.readFileSync(path.join(game, rel), 'utf8') : null);
+
+// Select the active instruction file before writing anything. Avoid following a linked override.
+function instructions(name) {
+    const stat = fs.lstatSync(path.join(game, name), {throwIfNoEntry:false});
+    if (stat && (!stat.isFile() || stat.nlink > 1)) {
+        console.error('Expected a regular instruction file without links: ' + name);
+        process.exit(2);
+    }
+    return read(name);
+}
+const targetDoc = instructions('AGENTS.override.md')?.trim() ? 'AGENTS.override.md' : 'AGENTS.md';
+const agents = instructions(targetDoc) ?? '';
 
 const OWNED = ['CORE.md', 'RULES.md', 'STAGES.md', 'DECISION.md', 'FEEL.md', 'stage-lock.mjs',
     ...fs.readdirSync(path.join(here, 'stages')).filter(f => f.endsWith('.md')).map(f => `stages/${f}`)];
@@ -149,10 +162,16 @@ if (fs.existsSync(path.join(game, '.git')) && fs.statSync(path.join(game, '.git'
     }
 }
 
-const agents = read('AGENTS.md');
-if (agents === null) write('AGENTS.md', AGENTS_LINE + '\n', 'added');
-else if (!agents.includes('.gatekit/CORE.md')) {
-    write('AGENTS.md', `${agents}${agents.endsWith('\n') ? '' : '\n'}\n${AGENTS_LINE}\n`, 'core line added');
+const eol = agents.includes('\r\n') ? '\r\n' : '\n';
+if (!agents.includes(AGENTS_LINE)) {
+    const lines = agents.split(/(\r?\n)/);
+    const old = lines.includes(LEGACY_LINE);
+    const next = old ? lines.map(line => line === LEGACY_LINE ? AGENTS_LINE : line).join('')
+        : agents + (agents ? (agents.endsWith('\n') ? eol : eol + eol) : '') + AGENTS_LINE + eol;
+    if (Buffer.byteLength(next) > 32768) {
+        notes.push('Long instructions in ' + targetDoc + '. Verify the Codex project_doc_max_bytes limit.');
+    }
+    write(targetDoc, next, old ? 'core line updated' : 'core line added');
 }
 
 function hasBuild(dir, depth = 0) {

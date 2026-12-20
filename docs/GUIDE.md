@@ -101,7 +101,7 @@ Stage lock: my-game is at stage 2. Models and art enter at stage 4 (dressing).
 - An indie developer, alone or in a small team, making a game with an AI assistant.
 - Someone who judges a game by playing it and wants the AI to stop growing it between sessions.
 - Any AI tool: the rules are plain Markdown. The stage lock is a Claude Code hook; other tools read the rules
-  through `CLAUDE.md` or `AGENTS.md` and have no lock.
+  through `CLAUDE.md` or `AGENTS.md` and can run the project check manually before writes. The Git commit check also applies where installed.
 
 It is **not** for studios that already run their own production process, and it does not make design decisions
 for you.
@@ -113,7 +113,7 @@ author.
 
 | What | Where | What happened |
 |---|---|---|
-| The rules and the lock do what they say | `npm test`: 12 tests on the installer, the stage lock and the lesson harvest | All pass |
+| The rules and the lock do what they say | `npm test`: automated checks on the installer, the stage lock and the lesson harvest | All pass |
 | The stage line catches a scattered game | A city game that had drifted into three directions in three days | The `STAGE` line forced a choice between the three; the IN-list limit showed a draft held about ten mechanics; LATER separated a seven-item "next" list from the code; the lock stopped code at stage 1 |
 | A small rules build is enough to judge | The same city game | A one-file web version with only three mechanics (about 600 lines); an automated play-through found two real bugs, both fixed |
 | Use changes the rules | Frictions written up during that trial | Four rule changes came out of them: the AI writes the approval line only with the owner's message, stage 1 may be one playable file, a game that already has a build starts at its earliest unapproved gate (existing art stays), and old planning files point to the GDD instead of repeating it. One friction (the lock covers only Claude Code) was judged not worth a rule |
@@ -123,6 +123,36 @@ author.
 **Not shown yet:** a game taken past the greybox stage under GateKit, a comparison of the same game made with and
 without it, and use by anyone other than its author. The lock checks Claude Code's file tools and the shell
 commands it runs; other AI tools and scripts that write on their own are caught when the files are committed.
+
+## Local Codex
+
+Choose the scope that fits. Both use the same [interaction checks](../core/FEEL.md).
+Use one pass when both sets of instructions apply.
+
+- **Across games.** From a trusted checkout, run `node core/codex.mjs install --dry-run` to preview
+  the block. Run `node core/codex.mjs install` once. It uses `CODEX_HOME` or the default home
+  directory `~/.codex`, and selects a nonempty `AGENTS.override.md` before `AGENTS.md`.
+  The block is scoped to game work and refers to the local core folder. It applies to new ideas
+  and existing games, including folders without a GateKit install. It grants no production or
+  publishing permissions. The checkout must remain readable. Review updates before pulling.
+- **Inside a game.** Run the project installer below to refresh the vendored rules, stage lock
+  and project instruction line. It preserves the GDD, decisions, notes and existing approvals.
+  The original installer line is upgraded in place. Project installation never edits the global profile.
+  For a nested folder outside Git, start Codex from the game root.
+- **Verify.** Run `node core/codex.mjs status` from the checkout. Exit 0 means the selected global
+  file contains the expected block. This checks the file only. In a fresh session ask Codex
+  “For this game, which guidance is active and what approved interaction should survive a change?
+  Only report, do not edit.” In an installed game use `node .gatekit/stage-lock.mjs status` from
+  the game root. Its `focus` field is advice. The stage and review fields still determine scope.
+  Codex receives instructions. There is no Codex file interception hook.
+- **Update or undo.** After reviewing a checkout update, run the global install again to refresh
+  the block. Use `node core/codex.mjs remove` to remove that block from the active file.
+  The command leaves other instructions in place and refuses to overwrite an edited or ambiguous
+  block. If the active profile or override changes, check the previous file separately. No background
+  updates run. A new conversation picks up the change.
+
+See [Codex instruction discovery](https://developers.openai.com/codex/guides/agents-md/) for
+directory precedence and size limits. Shorten long instructions if project guidance is truncated.
 
 ## Install
 
@@ -136,7 +166,7 @@ node core/registry.mjs list                    # your GateKit games on this mach
 
 The installer writes `.gatekit/CORE.md`, `RULES.md`, `STAGES.md`, `stages/` and `stage-lock.mjs` (replaced when GateKit
 changes), creates `.gatekit/DECISIONS.md`, `.gatekit/LATER.md`, `.gatekit/NOTES.md` and `GDD.md` only when missing (the game owns them),
-adds an `@.gatekit/CORE.md` line to `CLAUDE.md` and a line to `AGENTS.md` if it exists, and merges the stage lock
+adds an `@.gatekit/CORE.md` line to `CLAUDE.md` and a line to the active project `AGENTS.md` or `AGENTS.override.md`, and merges the stage lock
 into `.claude/settings.json`. Running it again is safe.
 
 ## What is inside

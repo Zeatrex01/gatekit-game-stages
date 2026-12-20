@@ -153,11 +153,24 @@ function staged() {
     process.exit(0);
 }
 
+// Advice only. Keep discovery, approval and refusal semantics independent.
+export function reviewFocus(stage) {
+    return [
+        'Predict an action, an observable consequence and why the next choice changes. Use concept evidence only.',
+        'Compare the simplest repeated tactic with the intended option. Change one constraint and preserve alternatives.',
+        'Compare a successful action with a miss or cancel. Trace input, contact, response and recovery at play speed.',
+        'Compare ordinary play with practice. Look for unprompted discovery, transfer and a voluntary repeat or stop.',
+        'Match the approved view. Inspect silhouette, depth, attachment, contact and occlusion in motion with effects reduced and restored.',
+        'Replay a representative action and an adjacent state on the actual build. Check UI overlap, settings and restart where relevant.',
+        'Separate observed play, automation and untested claims. Check release scope and preserve the previous verified build.'
+    ][stage] ?? "Check the current GDD stage.";
+}
+
 async function main(mode) {
     if (mode === 'status') {
         const state = findGdd('GDD.md', process.cwd());
         console.log(JSON.stringify(state ? { stage: state.stage, approved: [...state.gates],
-            review: state.next === undefined ? 'legacy' : state.next } : { error: 'GDD.md not found' }));
+            review: state.next === undefined ? 'legacy' : state.next, focus: reviewFocus(state.stage) } : { error: 'GDD.md not found' }));
         process.exit(state ? 0 : 1);
     }
     if (mode === 'check') {

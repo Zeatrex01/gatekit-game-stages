@@ -1,6 +1,6 @@
 {
   "name": "gatekit",
-  "version": "0.5.1",
+  "version": "0.5.5",
   "private": true,
   "license": "MIT",
   "description": "Stage gates and push-back rules that keep an AI game-dev assistant in scope.",

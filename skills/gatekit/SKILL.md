@@ -1,7 +1,15 @@
 ---
 name: gatekit
-description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by visual selection at seed and play thereafter. Use when the user asks to install, set up or update GateKit, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
+description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by visual selection at seed and play thereafter. Use when the user asks to install, set up or update GateKit, to set up local Codex game guidance, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
 ---
+
+# Local Codex across games
+
+For an explicit request to enable GateKit across games in local Codex, use a trusted persistent
+checkout of this repository. Run `node core/codex.mjs install --dry-run`, then `node core/codex.mjs install`
+and `node core/codex.mjs status` there. Explain that a new Codex session loads the block.
+Do not run per-game installers on unrelated games. Use `node core/codex.mjs remove` only on request.
+A request to update one project stays local to that project.
 
 # List the owner's games
 
@@ -28,8 +36,8 @@ machine.
 
    It needs Node.js 20 or newer. Running it again is safe: it updates GateKit's own files and never overwrites the
    game's `GDD.md`, `.gatekit/DECISIONS.md`, `LATER.md` or `NOTES.md`.
-3. Read `.gatekit/CORE.md` in the game and follow it from now on.
-4. If the game already has a build, write a few lines in `GDD.md` on what exists and set the `STAGE:` line to the
+3. Read `.gatekit/CORE.md` and `.gatekit/FEEL.md` in the game. Apply the current stage focus once.
+4. On first setup only, if a build exists without a prior GDD, write a few lines in `GDD.md` on what exists and set the `STAGE:` line to the
    earliest stage the owner has not approved (`.gatekit/RULES.md`, "Start-first games").
 5. Tell the owner, in their language and in three lines at most: GateKit is installed, the current stage and its
    question, and that the next stage opens only after their explicit visual choices at seed and play thereafter.

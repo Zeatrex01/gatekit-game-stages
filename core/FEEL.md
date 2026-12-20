@@ -4,6 +4,56 @@ Use for the central interaction, a reported mismatch or a meaningful change. The
 Use existing project notes. No extra owner forms, gates, production permissions or mandatory analytics.
 Preserve the four visual choices. For stage 0 use illustrations and timing notes only.
 
+## Preserve the action and the reason to use it
+
+Use this at the current stage for a new game, a return to an old build, a port or a focused fix.
+Apply the relevant checks within the existing review. Share only the finding that affects the decision.
+
+1. **Before a change.** Identify the actual source, version, input, camera and approved qualities.
+   From each reference take the intended property (for example weight or route choice). Keep the
+   project's own look. Record what must survive, the one intended difference and a reversible
+   baseline in existing project notes or the current working comparison. If approval is unknown,
+   label a capture provisional. Keep pending proposals, prototypes and shipped behavior distinct.
+   When replacing a system, list what the old one let the player do. Verify the same opportunity
+   in the new context or explicitly flag its loss. A better-looking replacement can remove agency.
+2. **Action.** Trace intent, accepted input, actual interaction, consequence and next legal input.
+   At normal speed compare success with the closest alternative, then inspect approach, contact and
+   release at reduced speed. Check timing and anchors with nonessential effects lowered. Look for
+   detached grips, sliding feet, flat moving volumes, overlap, wrong depth order, rewards on cancel
+   and cues from a previous input. Preserve stylistic flatness when intended. Check whether the
+   target or environment carries a legible result while control returns. Re-test with final effects.
+3. **Situation.** Compare the safest repeated tactic with the distinctive mechanic in ordinary play.
+   Hold rules and rewards fixed, vary one condition such as space, timing, capacity or information.
+   What did the previous action change about the next choice? Keep viable alternatives. A bypass
+   matters when it breaks an explicit rule or undermines an intended choice. Test that explanation
+   before adding content, increasing effects, forcing the mechanic or changing damage.
+4. **Continuation.** Separate a staged demonstration from natural discovery. Give only the goal
+   in a fresh session. Observe opportunity, noticing, attempt, result and voluntary reuse in a changed
+   situation. Ask why afterwards. If unseen, test framing. If seen but skipped, test relative cost
+   or purpose. If tried and misunderstood, test cause and effect. If understood, check transfer,
+   variation or a satisfying end. Keep assisted attempts separate. No universal timing or sample quota.
+5. **After a change.** Match build variants on scene, camera, viewport, inputs, seed where controlled,
+   and event phase. Check one adjacent state such as interruption, pause, restart, resize or reload.
+   Include persistence, focus, HUD overlap and accessibility when affected. Compare clips for timing
+   and frames for pose. Equal pixels can preserve an old defect. If a protected quality regresses,
+   isolate or revert only the offending change you own and recheck. Retain the approved baseline.
+
+In the existing handoff distinguish observed on the named build, instrumented or simulated, inferred
+and untested. State what changed, what survived, how it was checked and any open risk. Report bot
+visibility, actions, clock, seeds and omissions. A scripted win establishes a reachable route under
+those conditions. It cannot establish player preference, perceptual quality, difficulty or retention.
+Separate device timing from simulation and cue scheduling from heard sound. Keep local evidence
+private by default. Treat source changes, evidence upload and release as separate scopes.
+
+Examples to adapt across genres:
+
+- A carrying tool: compare grip, tilt, load and placement at two angles. A stain can track a flat
+  layer perfectly while the tool still lacks thickness. Inspect silhouette and self-occlusion first.
+- A puzzle: a power works in a scripted tutorial. Offer a costly short route and a longer ordinary
+  route in a fresh layout. Observe whether the player notices, chooses and later reuses the power.
+- A quiet garden: a full basket changes the next action. Check the interrupted pickup, visible plant,
+  inventory and sound together. Preserve a player's choice to linger, wander or leave.
+
 ## Design from either direction
 
 Start from a striking image or a rule. Write one prediction in player language:
@@ -78,7 +128,7 @@ For a voluntary replay report starters / eligible players offered a real choice.
 return predefine a window, e.g. 24–48 h after first play, and count unique returning players /
 unique starters with a complete observation window. Keep invited retests separate. Report sample
 size, missing data and whether results are descriptive. No new tracking without authorization.
-Use observed / mixed / contradicted / untested per claim. Automation can confirm event order only.
+Use observed / mixed / contradicted / untested per claim. Automation can verify measured states, routes and event order within its stated limits.
 Never promote a human outcome from a screenshot, code, time alone or model opinion.
 Keep the smallest supported change, undo regressions, or leave the claim untested. Owner gates stay intact.
 
