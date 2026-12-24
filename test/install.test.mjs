@@ -26,9 +26,10 @@ test('a fresh game gets the core, its two files and a CLAUDE.md that imports the
     for (const f of ['STAGES.md', 'RULES.md', 'stages/0-seed.md', 'stages/5-delivery.md', 'stages/6-release.md'])
         assert.equal(fs.readFileSync(path.join(game, '.gatekit', f), 'utf8'),
             fs.readFileSync(path.join(root, 'core', f), 'utf8'));
-    assert.match(fs.readFileSync(path.join(game, 'GDD.md'), 'utf8'), /^STAGE: 0/);
+    assert.equal(fs.existsSync(path.join(game,'GDD.md')),false);
     assert.equal(fs.readFileSync(path.join(game, 'CLAUDE.md'), 'utf8'), '@.gatekit/CORE.md\n');
-    assert.match(core, /STAGE/);
+    assert.match(core, /No mandatory STAGE/);
+    assert.ok(fs.existsSync(path.join(game,'.gatekit/PRODUCTION.md')));
 });
 
 test('a second run changes nothing', () => {
@@ -69,120 +70,70 @@ test('a missing folder fails with one line', () => {
     assert.match(result.stderr, /No such folder/);
 });
 
-test('the installer adds the stage lock hook once and keeps existing settings', () => {
+test('fresh install adds neither hooks nor planning pointers', () => {
     const game = tmp();
-    fs.mkdirSync(path.join(game, '.claude'));
-    fs.writeFileSync(path.join(game, '.claude/settings.json'), JSON.stringify({ permissions: { allow: ['Bash(ls)'] } }));
-    assert.equal(run(game).status, 0);
-    run(game);
-    const settings = JSON.parse(fs.readFileSync(path.join(game, '.claude/settings.json'), 'utf8'));
-    assert.deepEqual(settings.permissions, { allow: ['Bash(ls)'] });
-    assert.equal(settings.hooks.PreToolUse.length, 1);
-    assert.match(settings.hooks.PreToolUse[0].hooks[0].command, /\.gatekit\/stage-lock\.mjs/);
-    assert.ok(fs.existsSync(path.join(game, '.gatekit/stage-lock.mjs')));
+    fs.writeFileSync(path.join(game,'README.md'),'Owner text');
+    fs.mkdirSync(path.join(game,'.claude'));
+    const settings = path.join(game,'.claude/settings.json');
+    const value = JSON.stringify({permissions:{deny:['Bash(example)']},hooks:{PreToolUse:[{matcher:'Bash',hooks:[{type:'command',command:'security-check'}]}]}});
+    fs.writeFileSync(settings,value);
+    spawnSync('git',['init','-q'],{cwd:game});
+    assert.equal(run(game).status,0);
+    assert.equal(fs.readFileSync(settings,'utf8'),value);
+    assert.equal(fs.readFileSync(path.join(game,'README.md'),'utf8'),'Owner text');
+    assert.equal(fs.existsSync(path.join(game,'.git/hooks/pre-commit')),false);
+    assert.equal(fs.existsSync(path.join(game,'GDD.md')),false);
+});
+test('legacy refresh preserves records, hooks, permissions and old kit files', () => {
+    const game=tmp(), git=(...args)=>spawnSync('git',args,{cwd:game,encoding:'utf8'});
+    git('init','-q');git('config','user.name','test');git('config','user.email','test@example.invalid');
+    fs.mkdirSync(path.join(game,'.gatekit'));fs.mkdirSync(path.join(game,'.claude'));
+    const old='old gate file';
+    fs.writeFileSync(path.join(game,'.gatekit/stage-lock.mjs'),old);
+    fs.writeFileSync(path.join(game,'GDD.md'),'STAGE: 1\nold choice\n');
+    fs.writeFileSync(path.join(game,'.gatekit/NOTES.md'),'keep existing lessons');
+    const settings=JSON.stringify({permissions:{deny:['Bash(example)']},hooks:{PreToolUse:[{matcher:'Edit',hooks:[{type:'command',command:'node .gatekit/stage-lock.mjs hook'}]},{matcher:'Bash',hooks:[{type:'command',command:'security-check'}]}]}});
+    fs.writeFileSync(path.join(game,'.claude/settings.json'),settings);
+    const hook='#!/bin/sh\nnode .gatekit/stage-lock.mjs staged\n';
+    fs.writeFileSync(path.join(game,'.git/hooks/pre-commit'),hook,{mode:0o755});
+    const result=run(game);assert.equal(result.status,0,result.stderr);
+    assert.equal(fs.readFileSync(path.join(game,'GDD.md'),'utf8'),'STAGE: 1\nold choice\n');
+    assert.equal(fs.readFileSync(path.join(game,'.gatekit/NOTES.md'),'utf8'),'keep existing lessons');
+    assert.equal(fs.readFileSync(path.join(game,'.claude/settings.json'),'utf8'),settings);
+    assert.equal(fs.readFileSync(path.join(game,'.git/hooks/pre-commit'),'utf8'),hook);
+    const history=fs.readdirSync(path.join(game,'.gatekit/history'));
+    assert.ok(history.some(h=>fs.existsSync(path.join(game,'.gatekit/history',h,'stage-lock.mjs'))&&fs.readFileSync(path.join(game,'.gatekit/history',h,'stage-lock.mjs'),'utf8')===old));
+    fs.writeFileSync(path.join(game,'scene.js'),'export const scene = 1;');
+    git('add','-A');assert.equal(git('commit','-qm','existing game repair').status,0);
+    const lock=path.join(game,'.gatekit/stage-lock.mjs');
+    assert.equal(spawnSync(process.execPath,[lock,'hook'],{input:JSON.stringify({tool_input:{file_path:'scene.js'}})}).status,0);
+    assert.match(run(game).stdout,/already up to date/);
+});
+test('linked kit paths cannot write outside the project, including when an earlier file was planned', () => {
+    const game=tmp(), other=tmp();
+    fs.mkdirSync(path.join(game,'.gatekit'));
+    const original=path.join(other,'rules');
+    fs.writeFileSync(original,'external');
+    fs.symlinkSync(original,path.join(game,'.gatekit/RULES.md'));
+    assert.notEqual(run(game).status,0);
+    assert.equal(fs.readFileSync(original,'utf8'),'external');
+    assert.equal(fs.existsSync(path.join(game,'.gatekit/CORE.md')),false);
 });
 
-test('upgrading a legacy game past discovery preserves its original approval rules', () => {
+test('multiple exact historical pointers collapse to one current pointer without other edits', () => {
     const game = tmp();
-    fs.writeFileSync(path.join(game, 'GDD.md'), 'STAGE: 2 · Greybox\n');
-    run(game);
-    const lock = path.join(game, '.gatekit/stage-lock.mjs');
-    const check = file => spawnSync(process.execPath, [lock, 'check', path.join(game, file)],
-        { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: game } }).status;
-    const gdd = path.join(game, 'GDD.md');
-    assert.equal(check('src/main.js'), 2, 'stage 2 needs approval');
-    assert.equal(check('notes.md'), 0, 'markdown stays open');
-    assert.equal(check('.gatekit/stage-lock.mjs'), 0, "GateKit's own files stay open");
-    fs.writeFileSync(gdd, 'STAGE: 2 · Greybox\n');
-    assert.equal(check('src/main.js'), 2, 'stage 2 without approval refuses code');
-    fs.writeFileSync(gdd, 'STAGE: 2 · Greybox\n\nApproved: gate 1 · alex 2026-12-01 ("go")\n');
-    assert.equal(check('src/main.js'), 0, 'stage 2 with gate 1 approved allows code');
-    assert.equal(check('art/gun.glb'), 2, 'stage 2 refuses models');
-    fs.writeFileSync(gdd, 'STAGE: 3 · Slice\n\nApproved: gate 1 · alex 2026-12-01 ("go")\n');
-    assert.equal(check('src/main.js'), 2, 'stage 3 needs gate 2, an older approval is not enough');
-    fs.writeFileSync(gdd, 'STAGE: 4 · Dressing\n\nApproved: gate 3 · alex 2026-12-05 ("keep all three")\n');
-    assert.equal(check('art/gun.glb'), 0, 'stage 4 with gate 3 approved allows models');
-    fs.writeFileSync(gdd, 'STAGE: 2 · Greybox\n\nApproved: alex 2026-12-08 (message: "played it, pass")\n');
-    assert.equal(check('src/main.js'), 0, 'an old line without "gate" still counts as gate 1');
-    fs.writeFileSync(gdd, 'STAGE: 3 · Slice\n\nApproved: alex 2026-12-08 (message: "played it, pass")\n');
-    assert.equal(check('src/main.js'), 2, 'an old line does not open stage 3');
-    fs.writeFileSync(gdd, 'STAGE: 1 · Rules\n');
-    assert.equal(check('prototype.html'), 2, 'stage 1 prototype waits for gate 0');
-    fs.writeFileSync(gdd, 'STAGE: 1 · Rules\n\nApproved: gate 0 · alex 2026-12-01 ("yes, we want this")\n');
-    assert.equal(check('prototype.html'), 0, 'stage 1 allows the one playable rules file next to GDD.md');
-    assert.equal(check('src/prototype.html'), 2, 'stage 1 allows it only next to GDD.md');
-    assert.equal(check('src/main.js'), 2, 'stage 1 still refuses other code');
-    fs.writeFileSync(gdd, 'STAGE: 0 · Seed\n');
-    assert.equal(check('prototype.html'), 2, 'stage 0 refuses the prototype too');
-    fs.writeFileSync(gdd, '# no stage line\n');
-    assert.equal(check('src/main.js'), 0, 'no STAGE line, no lock');
-});
-
-test('the stage lock reads shell commands', async () => {
-    const game = tmp();
-    run(game);
-    const { checkCommand } = await import(pathToFileURL(path.join(game, '.gatekit/stage-lock.mjs')).href);
-    assert.ok(checkCommand('echo "x" > src/main.js', game, game), 'a redirect into code at stage 0 is refused');
-    assert.ok(checkCommand('cp ../other/main.gd game/main.gd', game, game), 'a copy into code is refused');
-    assert.ok(checkCommand('Set-Content -Path src/a.ts -Value 1', game, game), 'a PowerShell write is refused');
-    assert.equal(checkCommand('node src/main.js', game, game), null, 'running code is not writing it');
-    assert.equal(checkCommand('echo hi > notes.md', game, game), null, 'markdown stays open');
-});
-
-test('the installer adds the commit lock to a git game and it refuses a forbidden commit', () => {
-    const game = tmp();
-    const git = (...a) => spawnSync('git', a, { cwd: game, encoding: 'utf8' });
-    git('init', '-q');
-    git('config', 'user.email', 't@t');
-    git('config', 'user.name', 't');
-    assert.equal(run(game).status, 0);
-    assert.match(fs.readFileSync(path.join(game, '.git/hooks/pre-commit'), 'utf8'), /stage-lock\.mjs staged/);
-    fs.mkdirSync(path.join(game, 'src'));
-    fs.writeFileSync(path.join(game, 'src/main.js'), '1');
-    git('add', '-A');
-    const refused = git('commit', '-q', '-m', 'early code');
-    assert.notEqual(refused.status, 0);
-    assert.match(refused.stderr, /stage lock refused this commit/);
-    git('rm', '-q', '--cached', 'src/main.js');
-    assert.equal(git('commit', '-q', '-m', 'rules only').status, 0);
-});
-
-test('an older install gets Bash added to its lock hook', () => {
-    const game = tmp();
-    run(game);
-    const file = path.join(game, '.claude/settings.json');
-    const settings = JSON.parse(fs.readFileSync(file, 'utf8'));
-    settings.hooks.PreToolUse[0].matcher = 'Edit|Write|MultiEdit|NotebookEdit';
-    fs.writeFileSync(file, JSON.stringify(settings));
-    run(game);
-    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).hooks.PreToolUse[0].matcher,
-        'Edit|Write|MultiEdit|NotebookEdit|Bash');
-});
-
-test('the template GDD placeholder line does not count as an approval', () => {
-    const game = tmp();
-    run(game);
-    const gdd = path.join(game, 'GDD.md');
-    fs.writeFileSync(gdd, fs.readFileSync(gdd, 'utf8').replace(/^STAGE: 0/m, 'STAGE: 2'));
-    const status = spawnSync(process.execPath, [path.join(game, '.gatekit/stage-lock.mjs'), 'check',
-        path.join(game, 'src/main.js')], { encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: game } }).status;
-    assert.equal(status, 2);
-});
-
-test('old planning files point to GDD.md once and keep their text; a game with a build gets the retro note', () => {
-    const game = tmp();
-    fs.writeFileSync(path.join(game, 'BOARD.md'), '# Board\nNext: roads, taxes\n');
-    fs.writeFileSync(path.join(game, 'README.md'), 'My Game\n');
-    fs.writeFileSync(path.join(game, 'NOW.md'), '# Now\nSee GDD.md\n');
-    fs.mkdirSync(path.join(game, 'game'));
-    fs.writeFileSync(path.join(game, 'game/main.js'), '');
-    const result = run(game);
-    assert.equal(result.status, 0, result.stderr);
-    const board = fs.readFileSync(path.join(game, 'BOARD.md'), 'utf8');
-    assert.match(board, /^# Board\n\n> Goal and next step: \[GDD\.md\]/);
-    assert.match(board, /Next: roads, taxes\n$/);
-    assert.match(fs.readFileSync(path.join(game, 'README.md'), 'utf8'), /^> Goal.*\n\nMy Game\n$/);
-    assert.equal(fs.readFileSync(path.join(game, 'NOW.md'), 'utf8'), '# Now\nSee GDD.md\n', 'already points');
-    assert.match(result.stdout, /already has a build: STAGE = the earliest unapproved gate/);
-    assert.match(run(game).stdout, /already up to date/);
+    const prior = [
+        '# Local notes',
+        'Read `.gatekit/CORE.md` first: it holds the rules of this project.',
+        'Keep this sentence',
+        'Read `.gatekit/CORE.md` first: the GateKit core (who decides what, when to push back, the principles).',
+        ''
+    ].join('\r\n');
+    fs.writeFileSync(path.join(game,'AGENTS.md'),prior);
+    assert.equal(run(game).status,0);
+    const updated=fs.readFileSync(path.join(game,'AGENTS.md'),'utf8');
+    assert.equal(updated.match(/\.gatekit\/CORE\.md/g).length,1);
+    assert.match(updated,/^# Local notes\r\nRead/);
+    assert.match(updated,/Keep this sentence\r\n$/);
+    assert.match(run(game).stdout,/already up to date/);
 });

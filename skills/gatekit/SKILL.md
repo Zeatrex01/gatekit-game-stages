@@ -1,50 +1,19 @@
 ---
 name: gatekit
-description: Install or update GateKit in a game project, so the AI works one stage at a time and only the owner opens the next stage by visual selection at seed and play thereafter. Use when the user asks to install, set up or update GateKit, to set up local Codex game guidance, or to add stage gates to a game. Also use when the user asks which games have GateKit, to list their games, or where a game is.
+description: Flexible game production guidance for new or existing games; select technical production, gameplay validation or player-facing testing without stage locks or approval forms. Apply to implementation, review, fixes, balance, art and release preparation. Also use when explicitly asked to install, update or list GateKit games.
 ---
 
-# Local Codex across games
+# GateKit 1.0
 
-For an explicit request to enable GateKit across games in local Codex, use a trusted persistent
-checkout of this repository. Run `node core/codex.mjs install --dry-run`, then `node core/codex.mjs install`
-and `node core/codex.mjs status` there. Explain that a new Codex session loads the block.
-Do not run per-game installers on unrelated games. Use `node core/codex.mjs remove` only on request.
-A request to update one project stays local to that project.
+For game work, follow the current CORE.md in this plugin (two directories above) and read PRODUCTION.md for the relevant work area. Use the project's compatible native tooling/skills. Preserve the owner's approved art direction, game feel, decisions and authorization. Apply the adjacent-effects repair check; don't start a new workflow or mandatory QA for a focused fix. Historical stage docs and recorded approvals are not active locks.
 
-# List the owner's games
+Do not install into a game just because the skill applies. For an explicit install or update request, identify the actual game folder and use Node 20+:
 
-When the user asks for their GateKit games, run `node "<plugin root>/core/registry.mjs" list`. Show the result as a
-short table (game, stage, last change) and give the path of the page it wrote (`~/.gatekit/games.html`): opening it
-lists every game with a link to its folder. Every install adds its game to this list; a game installed before the
-list existed is added with `node "<plugin root>/core/registry.mjs" add "<game folder>"`. The list lives only on this
-machine.
+    node "<plugin root>/core/install.mjs" "<game folder>" --dry-run
+    node "<plugin root>/core/install.mjs" "<game folder>"
 
+Read the installed .gatekit/CORE.md and relevant sections of PRODUCTION.md. Installation preserves project documents and previous kit revisions; it no longer adds stage hooks. Existing GateKit hook calls use a compatibility shim after this explicit refresh. Custom hooks/permissions remain untouched. If a project still loads an older reference, identify it rather than editing blindly.
 
-# Install GateKit into a game
+Global Codex routing is optional and requires an explicit request: use a trusted permanent checkout, run node core/codex.mjs install --dry-run, install, then status. Open a fresh session. Remove only on request using node core/codex.mjs remove. This doesn't refresh project copies. For a local game list run node "<plugin root>/core/registry.mjs" list; the historical stage label is not a task status. Data stays local.
 
-## Steps
-
-1. Find the game folder: the folder the user named, otherwise the current working folder. If it is clearly not a
-   game (no game files, no idea yet written down) say so in one line and ask which folder.
-2. Show what would change, then install. The installer is two folders above this skill (`core/install.mjs` in the
-   plugin root):
-
-   ```
-   node "<plugin root>/core/install.mjs" "<game folder>" --dry-run
-   node "<plugin root>/core/install.mjs" "<game folder>"
-   ```
-
-   It needs Node.js 20 or newer. Running it again is safe: it updates GateKit's own files and never overwrites the
-   game's `GDD.md`, `.gatekit/DECISIONS.md`, `LATER.md` or `NOTES.md`.
-3. Read `.gatekit/CORE.md` and `.gatekit/FEEL.md` in the game. Apply the current stage focus once.
-4. On first setup only, if a build exists without a prior GDD, write a few lines in `GDD.md` on what exists and set the `STAGE:` line to the
-   earliest stage the owner has not approved (`.gatekit/RULES.md`, "Start-first games").
-5. Tell the owner, in their language and in three lines at most: GateKit is installed, the current stage and its
-   question, and that the next stage opens only after their explicit visual choices at seed and play thereafter.
-6. With a pitch at stage 0, apply .gatekit/DECISION.md and .gatekit/stages/0-seed.md immediately.
-   Show illustrated concepts first and wait. Never auto-select a style, lineup or technical plan.
-
-## Limits
-
-- Do not write an `Approved:` line yourself; only explicit owner approval after visual seed review or subsequent play authorizes the record.
-- Do not delete or move the game's existing files; the installer only adds a pointer line to old planning files.
+No GDD stage check, no mandatory owner play before ordinary authorized edits, no automatic release. For a review-only request do not edit. For missing human or device testing, report what remains unverified.

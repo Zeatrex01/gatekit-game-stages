@@ -24,6 +24,7 @@ test('install registers the game; list shows its stage, writes the page and drop
     assert.equal(JSON.parse(fs.readFileSync(path.join(home, 'games.json'), 'utf8')).games.length, 2, 'no duplicates');
 
     fs.rmSync(path.join(gone, '.gatekit'), { recursive: true });
+    fs.writeFileSync(path.join(game,'GDD.md'),'STAGE: 0 · Seed\n');
     const out = node(env, path.join(root, 'core/registry.mjs'), 'list');
     assert.equal(out.status, 0, out.stderr);
     assert.match(out.stdout, new RegExp(`${path.basename(game)} \\| 0 · Seed \\|`));

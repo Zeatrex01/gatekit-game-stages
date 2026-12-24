@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # Stage 2: Greybox
 
 Open this file when the `STAGE:` line says 2. Shared gate rules (lock, approval line, checks, going back) are in `.gatekit/STAGES.md`.

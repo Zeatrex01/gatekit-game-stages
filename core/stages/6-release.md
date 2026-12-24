@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # Stage 6: Release (optional)
 
 Open this file when the `STAGE:` line says 6. This stage opens only after stage 5, and only when the owner decides
