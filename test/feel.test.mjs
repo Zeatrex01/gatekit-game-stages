@@ -22,7 +22,7 @@ test('install and upgrade keep feel guidance in sync without changing a game dec
     assert.match(readFileSync(feel,'utf8'),/Test A/);
     assert.match(readFileSync(feel,'utf8'),/Test B/);
     const gdd = join(game,'GDD.md');
-    const saved = readFileSync(gdd,'utf8')+'\nOwner observations stay here.\n';
+    const saved = 'STAGE: 3\nOwner observations stay here.\n';
     writeFileSync(gdd,saved);
     writeFileSync(feel,'older guidance');
     install();

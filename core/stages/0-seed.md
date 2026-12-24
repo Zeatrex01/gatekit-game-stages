@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # Stage 0 · Visual discovery
 
 Start automatically on a rough pitch. Work in the owner's language. You do the sorting and research.

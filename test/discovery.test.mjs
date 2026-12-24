@@ -47,55 +47,32 @@ test('changing a selection invalidates dependent decisions and later approvals',
     assert.equal(discovery(old + choices[1]).next, 'models');
 });
 
-test('fresh install blocks premature builds even after stage edits', t => {
+test('fresh installs and legacy stages do not prohibit scoped work', t => {
     const { cwd, write, run, blocked } = project(t);
-    assert.equal(JSON.parse(run('.gatekit/stage-lock.mjs', 'status').stdout).review, 'concept');
-    assert.match(fs.readFileSync(path.join(cwd, 'AGENTS.md'), 'utf8'), /CORE.md/);
-    assert.equal(blocked('boards/concept.png'), null);
-    assert.equal(blocked('boards/plan.pdf'), null);
-    for (const file of ['prototype.html', 'main.luau', 'world.rbxl', 'actor.glb', 'map.tscn', 'game.cs']) assert.ok(blocked(file));
-    write('STAGE: 1\n' + gate(0) + gate(1));
-    assert.ok(blocked('prototype.html'));
-    write('STAGE: 4\n' + gate(3));
-    assert.ok(blocked('actor.glb'));
-    write('# accidental deletion');
-    assert.ok(blocked('main.js'));
-    assert.ok(checkCommand('cp source.rbxl dest.rbxl', cwd, cwd));
+    assert.equal(JSON.parse(run('.gatekit/stage-lock.mjs', 'status').stdout).mode, 'advisory');
+    assert.equal(fs.existsSync(path.join(cwd,'GDD.md')), false);
+    for (const text of ['', 'STAGE: 0', 'STAGE: 1', 'STAGE: 2', 'STAGE: 4', 'STAGE: 4\nSTAGE: 0', 'Reopen: style']) {
+        write(text);
+        for (const file of ['prototype.html', 'src/play.js', 'actor.glb', 'map.tscn']) assert.equal(blocked(file), null);
+        assert.equal(checkCommand('cp source.rbxl dest.rbxl', cwd, cwd), null);
+        assert.equal(run('.gatekit/stage-lock.mjs','check','src/play.js').status, 0);
+    }
 });
-
-test('approved seed unlocks only stage-appropriate work', t => {
-    const { write, blocked } = project(t);
-    write('STAGE: 0\n' + seed);
-    assert.ok(blocked('prototype.html'));
-    write('STAGE: 1\n' + seed);
-    assert.equal(blocked('prototype.html'), null);
-    assert.ok(blocked('nested/prototype.html'));
-    assert.ok(blocked('main.js'));
-    write('STAGE: 2\n' + seed + gate(1));
-    assert.equal(blocked('main.js'), null);
-    assert.ok(blocked('actor.glb'));
-    write('STAGE: 4\n' + seed + gate(3));
-    assert.ok(blocked('actor.glb'));
-    write('STAGE: 4\n' + seed + gate(1) + gate(2) + gate(3));
-    assert.equal(blocked('actor.glb'), null);
-});
-
-test('upgrading a pending seed preserves its brief and enables visual reviews', t => {
+test('the historical parser remains available but no longer confers permissions', t => {
     const prior = 'STAGE: 0 · Seed\nKeep this brief\n';
     const { cwd, write, blocked } = project(t, prior);
     assert.equal(fs.readFileSync(path.join(cwd, 'GDD.md'), 'utf8'), prior);
     write('STAGE: 1\n' + gate(0));
-    assert.ok(blocked('prototype.html'));
+    assert.equal(blocked('prototype.html'), null);
 });
-
-test('pre-commit evaluates the staged approvals, not unstaged decisions', t => {
+test('staged history is not a commit blocker; existing hook invocation is compatible', t => {
     const { cwd, write, run } = project(t);
     const git = (...args) => assert.equal(spawnSync('git', args, { cwd }).status, 0);
     git('init', '-q');
     fs.writeFileSync(path.join(cwd, 'prototype.html'), 'demo');
-    git('add', '-A');
-    write('STAGE: 1\n' + seed);
-    assert.equal(run('.gatekit/stage-lock.mjs', 'staged').status, 1);
-    git('add', 'GDD.md');
-    assert.equal(run('.gatekit/stage-lock.mjs', 'staged').status, 0);
+    write('STAGE: 0\n');
+    git('add','-A');
+    assert.equal(run('.gatekit/stage-lock.mjs','staged').status,0);
+    assert.equal(run('.gatekit/stage-lock.mjs','hook').status,0);
+    assert.equal(run('.gatekit/stage-lock.mjs','check').status,2);
 });

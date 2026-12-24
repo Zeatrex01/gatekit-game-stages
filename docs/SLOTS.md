@@ -1,3 +1,5 @@
+> Optional historical scoring/tool examples. GateKit 1.0 uses CORE.md and PRODUCTION.md; any stage restrictions below are superseded. Use only relevant examples and do not treat scores as gates.
+
 # Slots: where outside tools plug in
 
 GateKit needs no other tool. A slot is a named place in the stage path where a tool of a given kind can help. A

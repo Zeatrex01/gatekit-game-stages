@@ -1,3 +1,5 @@
+> Optional historical scoring/tool examples. GateKit 1.0 uses CORE.md and PRODUCTION.md; any stage restrictions below are superseded. Use only relevant examples and do not treat scores as gates.
+
 # Evidence rules and friction log
 
 For any stage where an AI researches before deciding (market, players, art). Not installed into games; copy into a game's notes if useful.

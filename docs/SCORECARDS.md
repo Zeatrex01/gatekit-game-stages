@@ -1,3 +1,5 @@
+> Optional historical scoring/tool examples. GateKit 1.0 uses CORE.md and PRODUCTION.md; any stage restrictions below are superseded. Use only relevant examples and do not treat scores as gates.
+
 # Scorecards: an optional record of the owner's tests
 
 GateKit closes a gate with the owner's one-sentence decision (rule 11). A scorecard does not change that. It is an

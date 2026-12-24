@@ -1,3 +1,5 @@
+> Optional historical scoring/tool examples. GateKit 1.0 uses CORE.md and PRODUCTION.md; any stage restrictions below are superseded. Use only relevant examples and do not treat scores as gates.
+
 # Player-profile tests: AI passes over a build
 
 Reusable briefs for an AI (Claude, Codex or another) to test a build from one player's point of view. They are not

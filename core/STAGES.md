@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # Stages: table and shared gate rules
 
 Open this file when the `STAGE:` line is missing, a gate is near, or the stage lock refused a write. For the work

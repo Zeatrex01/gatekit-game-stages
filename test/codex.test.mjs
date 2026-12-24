@@ -35,7 +35,7 @@ test('machine setup is explicit, repeatable and scoped to game requests', t=>{
     assert.ok(body.includes(JSON.stringify(path.resolve(core))));
     assert.match(body,/Skip unrelated tasks/);
     assert.match(body,/FEEL.md/);
-    assert.match(body,/unprompted|voluntary reuse/);
+    assert.match(body,/adjacent-effects/);
     assert.equal(JSON.parse(ok(codex('status'))).status,'current');
     ok(codex('install'));
     assert.equal(read(file),body);
@@ -70,18 +70,15 @@ test('refuse to overwrite edited blocks, ambiguous markers or oversized instruct
         assert.equal(read(file),edited);
     }
 });
-test('new games get the current prompt and keep stage 0 closed without changing global settings', t=>{
+test('new games get current guidance without any stage prerequisites or global edits', t=>{
     const {dir,home,project,run}=fixture(t);
     ok(project());
     assert.equal(fs.existsSync(home),false);
     assert.match(read(path.join(dir,'AGENTS.md')),/FEEL.md/);
     const status=JSON.parse(ok(run('.gatekit/stage-lock.mjs','status')));
-    assert.equal(status.review,'concept');
-    assert.equal(status.focus,reviewFocus(0));
-    assert.equal(run('.gatekit/stage-lock.mjs','check','src/play.js').status,2);
-    for(const [stage,keyword] of ['concept','constraint','contact','unprompted','depth','settings','automation'].entries()) {
-        assert.ok(reviewFocus(stage).includes(keyword));
-    }
+    assert.equal(status.mode,'advisory');
+    assert.equal(status.stage,null);
+    assert.equal(run('.gatekit/stage-lock.mjs','check','src/play.js').status,0);
 });
 test('upgrade the legacy pointer once without resetting a game or replacing notes', t=>{
     const {dir,project,run}=fixture(t);
@@ -104,7 +101,7 @@ test('upgrade the legacy pointer once without resetting a game or replacing note
     for(const [f,v] of Object.entries(saved)) assert.equal(read(path.join(dir,f)),v);
     const status=JSON.parse(ok(run('.gatekit/stage-lock.mjs','status')));
     assert.equal(status.stage,3);
-    assert.equal(status.focus,reviewFocus(3));
+    assert.equal(status.mode,'advisory');
     assert.deepEqual(status.approved,[2]);
 });
 test('project instructions reach a nonempty override and preserve both files', t=>{

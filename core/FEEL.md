@@ -2,11 +2,11 @@
 
 Use for the central interaction, a reported mismatch or a meaningful change. The agent does the work.
 Use existing project notes. No extra owner forms, gates, production permissions or mandatory analytics.
-Preserve the four visual choices. For stage 0 use illustrations and timing notes only.
+Preserve approved visual and gameplay choices. Choose playable or visual evidence appropriate to the task.
 
 ## Preserve the action and the reason to use it
 
-Use this at the current stage for a new game, a return to an old build, a port or a focused fix.
+Use this for the current task for a new game, a return to an old build, a port or a focused fix.
 Apply the relevant checks within the existing review. Share only the finding that affects the decision.
 
 1. **Before a change.** Identify the actual source, version, input, camera and approved qualities.
@@ -130,7 +130,7 @@ unique starters with a complete observation window. Keep invited retests separat
 size, missing data and whether results are descriptive. No new tracking without authorization.
 Use observed / mixed / contradicted / untested per claim. Automation can verify measured states, routes and event order within its stated limits.
 Never promote a human outcome from a screenshot, code, time alone or model opinion.
-Keep the smallest supported change, undo regressions, or leave the claim untested. Owner gates stay intact.
+Keep the smallest supported change, undo regressions, or leave the claim untested. Actual owner decisions and release authority stay intact; stage locks do not apply.
 
 ## Examples to adapt
 

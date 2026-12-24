@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # GateKit method: why the stages look like this
 
 Background for people and for an AI that wants the reasons. An agent working in a game does not need this file.

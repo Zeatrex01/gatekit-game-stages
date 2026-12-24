@@ -1,3 +1,5 @@
+> Historical 0.5.x reference only. GateKit 1.0 uses CORE.md and PRODUCTION.md; the stage, approval, and write-lock rules below are superseded. Do not apply them as requirements.
+
 # GateKit rules in full
 
 The full text behind the one-line rules in `.gatekit/CORE.md`. Open only the section you need; each `##` section

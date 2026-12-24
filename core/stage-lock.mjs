@@ -1,20 +1,6 @@
 #!/usr/bin/env node
-// Stage lock for a game with GateKit (core/STAGES.md, "The stage lock"). Installed as .gatekit/stage-lock.mjs:
-//   node .gatekit/stage-lock.mjs hook          Claude Code PreToolUse hook (Edit, Write, MultiEdit, NotebookEdit, Bash);
-//                                              reads the hook JSON on stdin; exit 2 refuses the write
-//   node .gatekit/stage-lock.mjs staged        git pre-commit hook: refuses a commit holding a file the stage forbids,
-//                                              whoever wrote it (shell, another AI, a person)
-//   node .gatekit/stage-lock.mjs check <file>  prints what the lock says about writing <file>
-// It finds the nearest GDD.md above the file that has a "STAGE: <n>" line and refuses:
-//   stage 0-1: code, scene and 3D files (rules first, no build), except at stage 1 the one playable rules file
-//              prototype.html next to GDD.md, once gate 0 is approved
-//   stage 2+:  the same, until GDD.md holds the approval of the gate just before this stage:
-//              "Approved: gate <n-1> · <name> YYYY-MM-DD (<owner's message>)", written only after the owner said so.
-//              An old line without "gate" counts as gate 1 only.
-//   stage 2-3: 3D model files (art comes at stage 4)
-// GateKit's own files (.gatekit/) and files with no GDD.md STAGE line above them are not checked. A Bash command is checked for files it names
-// after a write (redirect, cp, mv, tee, sed -i, PowerShell writes); a script that writes on its own is caught by
-// the pre-commit check.
+// Compatibility shim for old GateKit hook/check invocations. Historical stages never gate a write.
+// It is not an authorization or security boundary. Keep all real project/tool permission checks.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -96,30 +82,8 @@ export function findGdd(file, root, index = false) {
     }
 }
 
-const askOwner = (dir, stage, gate) => `Stage lock: ${dir} is at stage ${stage}, but GDD.md has no approval of gate ` +
-    `${gate} ("Approved: gate ${gate} · <name> YYYY-MM-DD (<owner's message>)"). It is written, with a link to or ` +
-    `quote of that message, after the owner has played and clearly approved; never on your own (.gatekit/STAGES.md).`;
-
+// Existing callers expect null to mean no GateKit objection. No historical stage is a permission.
 export function check(file, root, index = false) {
-    const ext = path.extname(file || '').toLowerCase();
-    if (!CODE.has(ext) && !MODEL.has(ext)) return null;
-    if (path.resolve(file).split(path.sep).includes('.gatekit')) return null; // GateKit's own files
-    const found = findGdd(file, root, index);
-    if (!found) return null;
-    const { dir, stage, gates } = found;
-    if (found.next) return `Stage lock: ${dir} is at stage ${stage}. Pending owner review: ${found.next}. See .gatekit/stages/0-seed.md.`;
-    if (stage === 1 && path.resolve(file) === path.join(dir, PROTOTYPE)) {
-        return gates.has(0) || gates.has(1) ? null : askOwner(dir, stage, 0);
-    }
-    if (stage <= 1) {
-        return `Stage lock: ${dir} is at stage ${stage}. Code, scenes and models wait for stage 2 (greybox). ` +
-            (stage === 1 ? `At stage 1 only ${PROTOTYPE} next to the GDD may be written (from the IN list). ` : '') +
-            `Make this stage's output or ask the owner to pass the gate (.gatekit/stages/).`;
-    }
-    if (!gates.has(stage - 1)) return askOwner(dir, stage, stage - 1);
-    if (MODEL.has(ext) && stage < 4) {
-        return `Stage lock: ${dir} is at stage ${stage}. Models and art enter at stage 4 (dressing).`;
-    }
     return null;
 }
 
@@ -139,20 +103,6 @@ export function checkCommand(command, cwd, root) {
     return null;
 }
 
-function staged() {
-    const out = spawnSync('git', ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR'], { encoding: 'utf8' });
-    if (out.status !== 0) process.exit(0);
-    const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).stdout.trim();
-    const reasons = out.stdout.split('\0').filter(Boolean)
-        .map(f => [f, check(path.join(top, f), top, true)]).filter(([, r]) => r);
-    if (reasons.length) {
-        process.stderr.write('GateKit stage lock refused this commit:\n' +
-            reasons.map(([f, r]) => `  ${f}: ${r}`).join('\n') + '\n');
-        process.exit(1);
-    }
-    process.exit(0);
-}
-
 // Advice only. Keep discovery, approval and refusal semantics independent.
 export function reviewFocus(stage) {
     return [
@@ -169,27 +119,24 @@ export function reviewFocus(stage) {
 async function main(mode) {
     if (mode === 'status') {
         const state = findGdd('GDD.md', process.cwd());
-        console.log(JSON.stringify(state ? { stage: state.stage, approved: [...state.gates],
-            review: state.next === undefined ? 'legacy' : state.next, focus: reviewFocus(state.stage) } : { error: 'GDD.md not found' }));
-        process.exit(state ? 0 : 1);
+        console.log(JSON.stringify({ mode: 'advisory', stage: state?.stage ?? null,
+            approved: state ? [...state.gates] : [],
+            historicalReview: state?.next ?? null,
+            focus: 'Choose relevant technical production, gameplay validation or player-facing testing. Historic stages are not active.' }));
+        process.exit(0);
     }
     if (mode === 'check') {
-        const reason = check(process.argv[3], process.env.CLAUDE_PROJECT_DIR);
-        console.log(reason || 'allowed');
-        process.exit(reason ? 2 : 0);
+        if (!process.argv[3]) { console.error('Usage: node stage-lock.mjs check <file>'); process.exit(2); }
+        console.log('advisory only; no stage restriction (not authorization)');
+        process.exit(0);
     }
-    if (mode === 'staged') return staged();
-    let raw = '';
-    for await (const chunk of process.stdin) raw += chunk;
-    let input;
-    try { input = JSON.parse(raw); } catch { process.exit(0); }
-    const ti = input.tool_input || {};
-    const root = process.env.CLAUDE_PROJECT_DIR || input.cwd;
-    const reason = typeof ti.command === 'string'
-        ? checkCommand(ti.command, input.cwd || root, root)
-        : check(ti.file_path || ti.notebook_path, root);
-    if (reason) { process.stderr.write(reason + '\n'); process.exit(2); }
-    process.exit(0);
+    if (mode === 'staged' || mode === 'hook') {
+        // The old optional GateKit-specific hook no longer enforces a workflow.
+        // Project security/build hooks still run independently.
+        process.exit(0);
+    }
+    console.error('Usage: node stage-lock.mjs status|check <file>|hook|staged');
+    process.exit(2);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv[2] || 'hook');

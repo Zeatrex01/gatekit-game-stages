@@ -25,11 +25,9 @@ function block(eol) {
     if (/[\r\n]/.test(core)) throw Error('Use a checkout path without line breaks.');
     const lines = [
         '## GateKit for game work only',
-        'For game pitches, development, ports, fixes and play reviews, apply these rules automatically. Skip unrelated tasks.',
-        'Use the local GateKit guide at ' + JSON.stringify(core) + '. Read FEEL.md there. Respect the project’s own scope, current GDD.md stage, .gatekit/CORE.md, decisions and notes where present. Apply shared checks once.',
-        'For a new idea read DECISION.md and stages/0-seed.md there. Show visual concepts, style, models and technical plan in order. Wait for each choice and seed approval before production. Resume existing games without resetting them.',
-        'Protect the approved look and the choice it supported. Compare one change against a reversible baseline. Check input, contact, depth, sound, consequence and recovery in motion. Compare interruption with success, then ordinary play with practice. Test the simplest route and voluntary reuse before adding features.',
-        'Separate observed player behavior, scripted routes and untested claims. Keep review-only work read-only. Do not install into projects or publish game material without authorization.'
+        'For game pitches, development, ports, fixes and play reviews, apply the relevant work area. Skip unrelated tasks.',
+        'Use the current GateKit guide at ' + JSON.stringify(core) + ': CORE.md selects work, PRODUCTION.md provides techniques and adjacent-effects checks, FEEL.md covers play. Respect the project’s existing scope, creative decisions and notes. Historical stage records are not permissions.',
+        'Apply technical choices before authoring, test the changed feature and affected consumers in real play, and preserve approved look, choices and working behavior. Keep review-only work read-only; separate observed play, automation and untested claims. Do not install into projects or publish game material without authorization.'
     ].join(eol) + eol;
     return start + hash(lines) + ' -->' + eol + lines + end + eol;
 }
@@ -63,7 +61,7 @@ function run() {
     const [current, rest] = split((old ?? '').slice(bom.length));
     const expected = block(old?.includes('\r\n') ? '\r\n' : '\n');
     if (action !== 'remove') {
-        for (const name of ['FEEL.md','DECISION.md','stages/0-seed.md']) {
+        for (const name of ['CORE.md','PRODUCTION.md','FEEL.md']) {
             fs.accessSync(path.join(core, name), fs.constants.R_OK);
         }
     }

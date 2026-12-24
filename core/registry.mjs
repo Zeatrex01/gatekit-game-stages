@@ -2,7 +2,7 @@
 // The owner's list of GateKit games, kept on this machine only: ~/.gatekit/games.json (GATEKIT_HOME overrides the folder).
 //   node core/registry.mjs add <game folder>   register a game (install.mjs does this itself)
 //   node core/registry.mjs list                refresh and print the list, and write ~/.gatekit/games.html
-// The file stores only folder paths. Name, stage and last change are read live from each game at list time,
+// The file stores only folder paths. Name, historical stage and last change are read live from each game at list time,
 // so the list never goes stale; folders that no longer have .gatekit/ are dropped.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -57,7 +57,7 @@ export function writeHtml(rows) {
     const html = `<!DOCTYPE html><meta charset="utf-8"><title>GateKit games</title>
 <style>body{font:15px system-ui;margin:2rem}table{border-collapse:collapse}td,th{padding:.4rem .8rem;border-bottom:1px solid #ddd;text-align:left}code{color:#666}</style>
 <h1>GateKit games</h1><p>Refreshed ${new Date().toISOString().slice(0, 16).replace('T', ' ')}. Click a name to open its folder.</p>
-<table><tr><th>Game</th><th>Stage</th><th>Last change</th><th>Folder</th></tr>
+<table><tr><th>Game</th><th>Historical stage</th><th>Last change</th><th>Folder</th></tr>
 ${body}
 </table>
 `;
